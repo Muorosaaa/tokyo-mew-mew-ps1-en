@@ -33,6 +33,16 @@
         ]
       }
     ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/muras/.claude/plugins/marketplaces/retro-translation-extended/skills/translate-retro-game/scripts/hooks/context_check.py\""
+          }
+        ]
+      }
+    ],
     "SessionStart": [
       {
         "matcher": "compact|clear",
