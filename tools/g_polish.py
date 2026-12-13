@@ -55,5 +55,6 @@ def apply(g,n):
         raise ValueError(n)
 
 ENTRIES=(0,55,33,*range(83,98))
-# Use the standard greedy parse for the name sheet, as tested in battle.
-OPTIMAL=frozenset(ENTRIES)-{0}
+# The optimal stream for Forest of Truth hangs on entry despite matching
+# the original peak lead. Keep the greedy stream tested in DuckStation.
+OPTIMAL=frozenset(ENTRIES)-{0,85}

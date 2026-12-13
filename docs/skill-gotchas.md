@@ -1,5 +1,7 @@
 # Project QA notes
 
+- 2026-12-13 · D_SYSTEM 85 can hang on the Strolling Woods exit with the optimal parse even at the correct slot size and peak lead. Keep the tested greedy parse. Verify an actual transition and a menu input. DuckStation's uncompressed save state at the exit can select other banners by changing the single instruction at 0x800AAC2C in a disposable copy to load the desired entry ID into a2. Keep the executable and the release disc untouched during this test.
+
 - 2026-12-13 · Battle help displays two lines even when the EXE width check accepts three. Hold Special open and verify the last word. The slot 02 route can also walk Ichigo behind trees without triggering a random battle. Walk back up before diagnosing a hang. Waiting 601 frames instead of 600 after load reached battle on v1.7.
 - 2026-12-13 · D_SYSTEM 84 fits its 1,420-byte slot at the original lead with an eight-candidate LZ search. The default optimal parse needed one more byte. Verify both banner copies after compression.
 

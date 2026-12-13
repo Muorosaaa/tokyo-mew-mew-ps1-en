@@ -1,6 +1,13 @@
 # Status
 
-## 2026-12-13 · Hold v1.7 for a forest transition fix
+## 2026-12-13 · v1.7.1 ready locally
+
+- Resolved the v1.7 hold below. D_SYSTEM 85 now uses the standard greedy lead-limited packer. Its decoded data is identical to the approved artwork. Rebuilding the entry from the v1.7 archive reproduced the tested fix exactly. No EXE, dialogue or audio changes.
+- DuckStation 0.1.13173 loaded all 15 banners from the corrected CHD. For 14 tests a disposable state changed the banner selection at 0x800AAC2C to select each entry 83–97 at the same Strolling Woods exit. Entry 85 used the normal selection. Each test then opened the field menu. This checks every banner, not every path through the game. Local evidence in `work/v171/shots/index.html`. The game also crossed normally after loading the card. Three accelerated slot 01 loads succeeded. The previous instruction read failure did not recur. Both the original card and its test copy retained their original hashes.
+- PCSX-Redux passed the original route with the same disc data. All four PS1 disc checks and tools/check.py passed. Verified both extracted CHD tracks against the staged BINs. Installed CHD SHA-256 9f0d5f860cedc8b75de1ffe412654d57e4c6b397a39611d8ad866df380b024a9. Kept the original CHD filename. Previous files in `work/v171/previous`.
+- Verified xdelta round trip from clean Track 1 DDC80CE1 to CBA1B99C. Patch CRC32 DFBE337D. Verified `release/TokyoMewMew_EN_v1.7.1.zip` contains only the patch and README. ZIP SHA-256 cbfe552c2bfdcc4d6d7b6b20a5e55457aa0e3edfee5fac262d58162fa39d20f0. Updated both RHDN texts with the new version and a Forest of Truth screenshot from normal play. No upload or push.
+
+## 2026-12-13 · v1.7 forest transition investigation (resolved in v1.7.1)
 
 - DuckStation Qt 0.1.13173, portable test in `work/qa/duck17`, booted the release CHD directly with SCPH-5500 and a copy of the user card. Verified the English title and airport opening, slot 02, field items, battle help including both lines of Special, victory, Mint and Zakuro level ups and return to the field. No full playthrough or audio check. Original card and CHD hashes unchanged.
 - Slot 01 first went black during accelerated loading with an instruction read failure (see v17.log). It loaded at normal speed. Going south from Strolling Woods into Forest of Truth then hung at a black screen. PCSX-Redux reproduced this on the release CUE with tools/routes/strolling_exit.txt, stopping after f006160. v1.6 passed. Reverting D_SYSTEM 33 or 83 individually did not help. Reverting 85 alone worked.

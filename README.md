@@ -23,4 +23,4 @@ python -X utf8 tools/check.py          # tests
 ## Patching your own disc
 Copy the files from `build/` next to `patch/patch.bat` and `patch/inject.py`, put the bat in the folder with your `(Track 1).bin` (or drag the .bin onto it) and run it. It makes a `.original` backup first.
 
-The [v1.7 release notes](release/README.txt) include patching instructions and verification hashes. Releases contain only the patch and readme. Claude assisted with the original translation and tools. ChatGPT/Codex assisted with the v1.6 dialogue review and the v1.7 graphics and menu update.
+The [v1.7.1 release notes](release/README.txt) include patching instructions and verification hashes. Releases contain only the patch and readme. Claude assisted with the original translation and tools. ChatGPT/Codex assisted with the v1.6 dialogue review and the v1.7 graphics and menu update.
