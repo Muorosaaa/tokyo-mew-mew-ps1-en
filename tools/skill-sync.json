@@ -1,0 +1,22 @@
+{
+ "tools/bps.py": {
+  "base": "9b1240c99cd64b533675b940cec7542f5fa39596",
+  "skill": "scripts/bps.py"
+ },
+ "tools/hooks/pre-commit": {
+  "base": "1aebf79046252171d03e8747faa28a5b3bf0db24",
+  "skill": "scripts/hooks/pre-commit"
+ },
+ "tools/romdiff.py": {
+  "base": "34255c856dcc6393442698866ee592ee74adcfae",
+  "skill": "scripts/romdiff.py"
+ },
+ "tools/skill.py": {
+  "base": "6a0c6dd5c5dab51d80f9d81e0ec7be33e36baf48",
+  "skill": "assets/skill.py"
+ },
+ "tools/tbl.py": {
+  "base": "f42da3543be532190ccd6b49155a24bcb6e60a1a",
+  "skill": "scripts/tbl.py"
+ }
+}
