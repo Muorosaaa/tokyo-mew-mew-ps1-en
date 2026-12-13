@@ -2,6 +2,8 @@
 
 ## 2026-12-13 review
 
+Full dialogue pass complete over 5,294 rows. [Coverage and restart instructions](final-polish.md). Awaiting 267 votes covering 384 proposed rows at http://127.0.0.1:8876/ (local `work/polish_dec/review.csv`, launch PID 33372, verify before stopping). No changes applied. Resolve comments and linked boxes before building.
+
 Targeted [English and graphics polish review](final-polish.md) of 20fbe98. Seven dialogue drafts previewed in PCSX-Redux, menu drafts trial-built in memory. Pending user picks. No translation, graphics or release changes.
 
 ## Done

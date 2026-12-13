@@ -1,8 +1,35 @@
 # Tokyo Mew Mew English polish review
 
-2026-12-13 · ChatGPT/Codex · Source `20fbe98` · All proposals pending
+## Full dialogue ballot · 2026-12-13
 
-Targeted review of the current source, including the consistency edits after v1.5. Screened the 5,294 dialogue rows from `work/script/dump.py` for wording patterns and read selected exchanges with their Japanese. This is a spot check across the script. Full independent chapter coverage, movies, guidebooks and remaining UI are still pending. Use [the glossary](../glossary.md) and [recorded decisions](decisions.md), including Mint's “Naturally” and “Whatever do you mean？” register. Earlier votes stand until a new choice is made.
+ChatGPT/Codex reviewed all 5,294 sheet rows against the Japanese in script order, using three read-only chapter reviewers for chapters 1–9 and the lead reviewer for 10–12 and consolidation. Source `6deb0aa` has the same game text as `20fbe98`. The [glossary](../glossary.md) and [approved voices and exceptions](decisions.md) apply, including Mint's formal register, Ringo's third person, the one-per-box limit on “na no da” and the later RDA ruling. No new voice policy. This round covers dialogue and choices on the script sheet. Separate EXE menus, graphics, movies and encyclopedias are outside this ballot.
+
+| Chapter | Sheet rows read | Proposed rows |
+|---|---|---:|
+| 01 | 1–637 | 39 |
+| 02 | 638–1171 | 43 |
+| 03 | 1172–1642 | 37 |
+| 04 | 1643–2101 | 33 |
+| 05 | 2102–2561 | 27 |
+| 06 | 2562–3013 | 27 |
+| 07 | 3014–3485 | 19 |
+| 08 | 3486–3935 | 34 |
+| 09 | 3936–4237 | 21 |
+| 10 | 4238–4730 | 47 |
+| 11 | 4731–5205 | 46 |
+| 12 | 5206–5294 | 11 |
+
+267 voting cards cover 384 rows. The other 4,910 rows retain current wording. Matching Japanese, English and proposal share a vote. Different replies to identical Japanese can still have separate votes, e.g. Zakuro at 732, 1453 and 4903. Review paired changes together, especially 94/95, 3879/3880, 4201/4202, 4509/4510 and 4550/4551.
+
+Local files under `work/polish_dec/` are `review.csv` (live decisions), `snapshot.json` (all original English), `proposals.tsv` (initial drafts) and `test.py` (isolated submission test). Resume an existing ballot with `python -X utf8 tools/polish_vote.py vote work/polish_dec --port 8876` if offline. Do not re-export over votes. The adapter uses the shared skill's voting UI and project codec. Keep the CSV closed in Excel while submitting.
+
+All drafts passed encoding, control code and width checks. The script allocator accepted them individually and together in memory. A separate test ballot saved decisions, comments and custom wording. The live page returned 384 checked rows over 12 chapters. Baseline `tools/check.py` passed. Only the seven earlier previews below were visually checked in-game this session.
+
+Pending user votes. Before insertion, reconcile related choices and comments, verify against fresh source, recheck selected combinations and custom wording, and return revisions for approval. Close only this ballot's server after confirming saved votes. Game files and releases unchanged.
+
+## Earlier spot check · 2026-12-13
+
+The initial spot check used source `20fbe98` including the consistency edits after v1.5. Its seven dialogue drafts are included in the full ballot above. The remaining notes concern separate menu and graphics work.
 
 ## Dialogue comparison sheet
 
