@@ -1,5 +1,10 @@
 # Status
 
+## 2026-12-13 · Title and battle graphics under review
+
+- User wants to review these graphics first, then play through the revised build in DuckStation. The preliminary New Game run on v1.7.1 stopped in the opening and DuckStation was closed. No production edits or release changes. Restart from New Game on the revised CHD with a separate blank test card.
+- [Local ballot](http://127.0.0.1:8877/) runs from `work/v171/vote` (PID 65228 at launch). Check votes.json against cards.json and comments before applying. Ignore test_votes.json. Restart with `python -B -X utf8 work/v171/vote/serve.py 8877` if needed. T1 and T2 use edit A for the lighter shadow or B for position only. T3–T5 cover party names, enemy names and Friendship. `work/v171/look.py` renders the alternatives from v1.7.1. Do not regenerate over submitted votes. Check packing and live positions before the playthrough.
+
 ## 2026-12-13 · v1.7.1 ready locally
 
 - Resolved the v1.7 hold below. D_SYSTEM 85 now uses the standard greedy lead-limited packer. Its decoded data is identical to the approved artwork. Rebuilding the entry from the v1.7 archive reproduced the tested fix exactly. No EXE, dialogue or audio changes.
