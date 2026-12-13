@@ -70,7 +70,9 @@ def _chain(J,extra):
 def system_jobs():
     import g_batch1,g_sfx6,g_polish
     jobs=_chain(g_batch1.JOBS,g_sfx6.SYS)
-    return _chain(jobs,{n:(lambda g,n=n:g_polish.apply(g,n)) for n in g_polish.ENTRIES})
+    jobs=_chain(jobs,{n:(lambda g,n=n:g_polish.apply(g,n)) for n in g_polish.ENTRIES})
+    import g_buttons
+    return _chain(jobs,{n:(lambda g,n=n:g_buttons.apply(g,n)) for n in g_buttons.ENTRIES})
 def unit_jobs():
     import g_sfx3,g_sfx6
     return _chain(g_sfx3.UJOBS,g_sfx6.UNIT)

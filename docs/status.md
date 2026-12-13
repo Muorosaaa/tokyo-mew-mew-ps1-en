@@ -1,5 +1,13 @@
 # Status
 
+## 2026-12-13 · Revised CHD playthrough in progress
+
+- Applied all five title and combat cards and reviewed both comments. Rebuild from v1.7.1 with `python -X utf8 tools/build_buttons.py work/play/base/D_SYSTEM.BIN work/play/D_SYSTEM.BIN` or use the normal graphics build. All three changed entries packed within their in-place limits. The revised archive, Track 1 and English CHD are in build/. Previous files in work/play/base/. Release materials unchanged.
+- CHD SHA256 `33B02814B68E89EFD36B23A858A37DFFBED6BA07EF286A15E7DC66C9A4E226C4`. chdman verify passed and both extracted tracks matched. tools/check.py and the four PS1 hwcheck tests passed.
+- DuckStation New Game on work/play/revised.chd, isolated revised_run.mcd. Day 1 airport, cottage, kitchen fight and level-ups, night in Strolling Woods, combat and both save points passed. Local evidence in work/play/shots. See 0124 command labels, 0156 two-line Special help, 0178 Friendship (top edge touches Spirit hearts, review before release), 0197 long enemy name, 0268 girl and penguin. Fast-forward, sampled screenshots and retries via saves. No warp. Full run incomplete.
+
+- Day 2 reached the penguin fight in Strolling Woods (0362, all four enemy names and three party names). Slot 03 on the isolated test card is end of Day 1. Item Trade: the dimmed owned count behind the order can make ×1 read like ×10 or ×13 (0302, 0304). Four Cookies bought singly for 100 points as expected (0305). Check the translucent window before release.
+
 ## 2026-12-13 · Title and battle graphics under review
 
 - User wants to review these graphics first, then play through the revised build in DuckStation. The preliminary New Game run on v1.7.1 stopped in the opening and DuckStation was closed. No production edits or release changes. Restart from New Game on the revised CHD with a separate blank test card.
