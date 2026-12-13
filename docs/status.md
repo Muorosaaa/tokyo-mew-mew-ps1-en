@@ -1,5 +1,13 @@
 # Status
 
+## 2026-12-13 · Graphics and menu review
+
+Drafts only. The [local review](http://127.0.0.1:8877/) has 3 graphics sets and 21 menu decisions for 24 EXE entries. Local server launched as PID 31200. Verify the process and port before stopping it after submission. Restart from the project root with `python -X utf8 work/menu_review/serve.py 8877` if needed. Read `work/menu_review/votes.json` against `cards.json` and resolve edits and comments before applying. Ignore `test_votes.json`, which is an isolated server test.
+
+`tools/menu_preview.py` reproduces the preview from the unchanged v1.6 build using Verdana Bold on Windows. The G1, G2 and G3 PNG comparisons in `work/menu_review/` show current on the left, proposed on the right. These are decoded assets on a neutral background. The menu drafts passed the in-memory EXE check. Both copies of each banner match and all have clear margins. Boot changes affect only three text-edge colors. No changes to translation sources, production graphics, the playable disc or release. Live screen verification awaits decisions.
+
+Temporary pack test passed for all 18 D_SYSTEM entries (0, 33, 55, 83–97). The faster probe used the existing optimal compressor at the original lead as the first candidate inside build_gfx.build with leadlimit=True, retaining the normal fallback and decode verification. No entries skipped. Stopped the redundant slower probe. Confirmed v1.6 Track 1 SHA-1 unchanged. The page rendered all 24 cards and six comparison images. Test submissions used a separate port and file.
+
 ## 2026-12-13 · v1.6 ready locally
 
 - [Full dialogue review](final-polish.md) complete. All 267 cards approved without edits or comments. Applied 384 scene overrides, verified the entire export and closed the voting server. Separate EXE menu and graphics suggestions remain unapplied.
