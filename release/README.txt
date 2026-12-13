@@ -1,5 +1,5 @@
 Tokyo Mew Mew ~Toujou! Shin Mew Mew~ Minna Issho ni Gohoushi Suru Nyan (PS1)
-English Fan Translation Patch  -  v1.5  (2026-11-25)
+English Fan Translation Patch  -  v1.6  (2026-12-13)
 ===========================================================================
 
 Japan-only PlayStation RPG by Takara / Winkysoft (2002, SLPM-87178).
@@ -9,8 +9,20 @@ This patch is a WORK IN PROGRESS, made as a fun side hobby. It's fully
 playable in English, but you may still run into a typo, an odd line or a
 spot of leftover Japanese. Fixes will come in later versions.
 
-Translation and code: Claude (an AI by Anthropic). The translation, the
-text and graphics tools, and the patch were all made by Claude.
+Muorosaaa reviewed and approved the English wording. Claude (Anthropic)
+assisted with the original translation, tools and patch. ChatGPT/Codex
+(OpenAI) assisted with the v1.6 dialogue review and release.
+
+
+WHAT'S NEW IN v1.6
+------------------
+- We reviewed all 5,294 script rows against the Japanese and revised
+  267 distinct lines across 384 places in the game.
+- Mint's teasing, Ringo's conversations with her brother and Ichigo's
+  encouragement to Lettuce now read more naturally.
+- The Aldabra tortoise hint now tells you to equip the Call Whistle.
+  The skill and photo tutorials also explain the steps more clearly.
+- This update changes the script only. You can keep your saves.
 
 
 WHAT'S NEW IN v1.5
@@ -67,8 +79,8 @@ WHAT'S NEW IN v1.1
 - Akasaka no longer giggles "Hehe": he laughs "Ha ha" or just smiles.
 - Item names in battle hints now match the item menu.
 
-Already patched an older version? Apply v1.5 to your ORIGINAL Japanese
-Track 1, not to the previously patched file. Your saves keep working.
+Already using an older patch? Apply v1.6 to a clean copy of the ORIGINAL
+Japanese Track 1. You can keep your saves.
 
 
 WHAT'S TRANSLATED
@@ -98,7 +110,7 @@ WHAT YOU NEED
    files (Track 1 and Track 2) plus a .cue file. This patch contains no
    game data, so you have to supply the game yourself.
 
-2. The patch file from this zip: TokyoMewMew_en_v1.5.xdelta
+2. The patch file from this zip: TokyoMewMew_en_v1.6.xdelta
 
 3. A patching tool. No Python, command line or programming needed.
    Pick ONE of these:
@@ -126,14 +138,14 @@ Option A: Rom Patcher JS (in your browser)
   2. Next to "ROM file", choose your "(Track 1).bin" file. It's a big file
      (about 590 MB), so give it a moment to load. The page shows its
      CRC32; it should say DDC80CE1.
-  3. Next to "Patch file", choose TokyoMewMew_en_v1.5.xdelta.
+  3. Next to "Patch file", choose TokyoMewMew_en_v1.6.xdelta.
   4. Click "Apply patch". Your browser downloads the patched Track 1.
   5. Rename the downloaded file to:  TokyoMewMew_en (Track 1).bin
 
 Option B: Delta Patcher (Windows)
   1. Open Delta Patcher.
   2. "Original file": choose your "(Track 1).bin" file.
-  3. "XDelta patch": choose TokyoMewMew_en_v1.5.xdelta.
+  3. "XDelta patch": choose TokyoMewMew_en_v1.6.xdelta.
   4. Click "Apply patch". Delta Patcher writes the patched file in place of
      your Track 1 (that's why you made a copy first).
 
@@ -155,20 +167,20 @@ FILE "Tokyo Mew Mew - Toujou Shin Mew Mew! Minna Issho ni Gohoushi suru nyan (Ja
   8. Load the .cue file in your emulator (DuckStation, for example).
 
 To check the patch worked, the patched Track 1 should be:
-     CRC32 F29A8BA9   MD5 a395e4f66296be95db4447877bf4df59
-     SHA-1 22863e570a260bd2c5e3f50a36ed24974d4ecfdd
+     CRC32 BFA06A7A   MD5 a238cc979e998e6d7739f13c349871d4
+     SHA-1 e8ebe188858414ecda8fb16320802c25bbdca2b8
 (Rom Patcher JS shows the CRC32 if you load the patched file as the ROM.)
 
-Tested in DuckStation and PCSX-Redux. Saves from the Japanese version keep
-working with the patched game.
+Version 1.6 was tested in PCSX-Redux. Earlier versions were also tested
+in DuckStation. Saves from the Japanese version work with the patch.
 
 
 FOR ADVANCED USERS
 ------------------
 With xdelta3 on the command line:
-  xdelta3 -d -s "original (Track 1).bin" TokyoMewMew_en_v1.5.xdelta "TokyoMewMew_en (Track 1).bin"
+  xdelta3 -d -s "original (Track 1).bin" TokyoMewMew_en_v1.6.xdelta "TokyoMewMew_en (Track 1).bin"
 
 
 PATCH FILE
 ----------
-TokyoMewMew_en_v1.5.xdelta   841,043 bytes   CRC32 B691F977
+TokyoMewMew_en_v1.6.xdelta   841,001 bytes   CRC32 77708353

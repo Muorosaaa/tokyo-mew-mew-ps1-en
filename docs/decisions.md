@@ -1,5 +1,7 @@
 # Decisions
 
+- **v1.6 dialogue (2026-12-13)** The user approved all 267 proposals covering 384 occurrences and confirmed there were no comments or revisions. Apply the exact voted wording by entry and line. The separate menu and graphics suggestions were outside this ballot.
+
 - **Names and honorifics:** keep the original Japanese names (Ichigo, Mint, Lettuce, Pudding, Zakuro, Ringo, Ryou Shirogane, Keiichiro Akasaka, Mashio Akai, Kisshu, Gateau du Roi) and honorifics (-san, -kun, onee-chan, onee-sama). Pudding keeps "na no da", Ichigo keeps "nya". (User, at project start.)
 - **Terms:** パラパラ = "Parapara", コンゲン = "Source", キメラアニマ = "Chimera Anima", レッド・データ・アニマルズ = "Red Data Animals", リボーン… = "Ribbon …" attacks.
 - **Place names:** Cottage Woods, Strolling Woods, Forest of Truth, Tranquil Woods, Singing Wind Plains, Mystic Spring, Lovely Flower Field, Healing Grove, Ranger Forest, Ranger Cottage, Mountain Path, Iceberg Hideout, Secret Cave, Mystery Cave. Narrow menu boxes use short forms (Cottage Wds, Stroll Woods).

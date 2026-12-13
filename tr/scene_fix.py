@@ -605,3 +605,513 @@ for _n, _d in {
 246: {159: 'I said there are RDAs\nthat need special\nconditions. Here they are.', 170: '  「Nothing」\n  「How do I take photos？」\n  「Which RDAs？」', 188: 'I said there are RDAs\nthat need special\nconditions. Here they are.'},
 }.items():
     S.setdefault(_n, {}).update(_d)
+
+# v1.6, approved 2026-12-13. Keep scene-specific readings out of shared memory.
+S.setdefault(0, {}).update({
+    5: "Now, now. We're lucky to be\nhere before the park opens.\nLet's enjoy it, Ichigo-san.",  # row 6
+    43: "Explore？ We're supposed to\nwatch the place. Sneak out\nand we might miss dinner！",  # row 44
+    83: 'Besides, what we used was\nat most 50% pure. We need\n100% pure Mew Aqua.',  # row 83
+    94: "As for the penguin's friend…\nOnly staff, their families\nand you girls are here.",  # row 94
+    95: "The girl Ichigo met is likely\na ranger's kid. We'll look\ninto that too,",  # row 95
+    110: 'Oh, one moment, please.\nI brought along a few items\nyou might find useful.',  # row 110
+    114: "Plenty to find here, right？\nLife's no free ride. Earn your\nkeep！ Give ＆ Take！",  # row 114
+    115: "That's how you survive！\nAnyway, if you want to trade,\ntalk to Keiichiro.",  # row 115
+    124: 'We record that DNA data as\n“Item Points.” You can trade\nthose points for items.',  # row 124
+    128: "Oh, and… once you have an\nanimal's DNA data, you can\ncheck its “Item Points”",  # row 128
+    133: '  「Actually, please explain」\n  「Thank you」',  # row 133
+    136: 'A little rest in your room\nis important, too.',  # row 136
+    158: "I'm glad I brought my sister…\nRingo… here.",  # row 158
+    177: "…You can't start out thinking\n“What if we fail？”",  # row 176
+    178: "Right. How you use it is up\nto you. Believe in yourself,\nIchigo. You'll be fine.",  # row 177
+    199: '…We made new friends, said\nour goodbyes, and left the\nisland with a new promise.',  # row 198
+    205: 'The day after the cave battle',  # row 204
+    262: 'I mean all of you. It has to\nbe all of you. So please…\ncome back safe.',  # row 258
+})
+S.setdefault(1, {}).update({
+    33: 'It drains life energy nearby.\nThat may be why the water\nwent bad and the grass died.',  # row 297
+    56: "It may be dangerous, but\nyou've always found a way.\nI know you will this time.",  # row 320
+    70: "I see. I'm a little jealous\nof this Aoyama. He's got\nsuch a cute girlfriend.",  # row 334
+    75: "But let's keep moving forward,\none step at a time.\nI'm counting on you all.",  # row 339
+    138: 'Right～ It was tough, but I\nhad so much fun！ I hope\nyou did too. Hehe.',  # row 399
+    148: 'You might meet an Aldabra\ntortoise if you equip the\n“Call Whistle.”',  # row 409
+    164: 'You might meet an Aldabra\ntortoise if you equip the\n“Call Whistle.”',  # row 425
+    175: 'You might meet an Aldabra\ntortoise if you equip the\n“Call Whistle.”',  # row 436
+})
+S.setdefault(2, {}).update({
+    3: 'You bully！\nTime to pay！',  # row 442
+    9: "Um, I'm just clearing up\nafter tea…",  # row 448
+    12: "We'll be done faster together.\nAnd it'll be more fun, too！",  # row 451
+    13: 'Oh, thank you.',  # row 452
+    25: "I'm making curry tonight,\nIchigo-san. I was hoping\nyou'd give me a hand.",  # row 464
+    56: 'Keiichiro, in it goes.',  # row 492
+    64: 'A little something to\nthank you for helping.',  # row 500
+    99: "Make up for it by winning\nthis one. …Let's go.",  # row 535
+    109: 'Leave it to me… Wait,\nthere are more of them？',  # row 545
+    133: "From now on, you answer to me.\nI'll teach you to act with\na little wit and elegance.",  # row 565
+    155: 'Oh, thank you.',  # row 579
+    160: "\u3000「What's today's snack？」\n\u3000「Is it Mew Aqua？」\n\u3000「Never mind」",  # row 584
+    196: "Uuu～ I'm off my game, nya～",  # row 620
+})
+S.setdefault(3, {}).update({
+    20: 'A painting of a cute animal.\nIts round eyes watch you.',  # row 657
+})
+S.setdefault(4, {}).update({
+    24: "Phew～ I'm stuffed！\nAkasaka-san's a baking genius.\nMaybe he'll teach me",  # row 687
+    29: "…Oh, you want a fight？\nYou've got one！",  # row 692
+    37: 'Talk to R-2000 at the cottage\nto save your game. I suggest\nyou save often.',  # row 700
+    59: 'So this is the first？',  # row 722
+    63: "We've quite a bit to see\ntomorrow, so do get plenty\nof rest today.",  # row 726
+    69: 'Heh… It does.',  # row 732
+    87: 'Ehehe. Ringo too～',  # row 749
+    104: '\u3000「Just for a bit…」\n\u3000「No time for that！」',  # row 764
+})
+S.setdefault(5, {}).update({
+    27: "Phew～ I'm stuffed！\nAkasaka-san's a baking genius.\nMaybe he'll teach me",  # row 797
+    32: "…Oh, you want a fight？\nYou've got one！",  # row 802
+    40: 'Talk to R-2000 at the cottage\nto save your game. I suggest\nyou save often.',  # row 810
+    75: "Now, let's leave our “good\ngirl” Ichigo here and go\nfor a lovely swim.",  # row 845
+    79: "Nobody said to stay put, but\nShirogane won't let us go！",  # row 849
+    87: '\u3000「Just for a bit…」\n\u3000「No time for that！」',  # row 857
+    92: 'So this is the first？',  # row 862
+    96: "We've quite a bit to see\ntomorrow, so do get plenty\nof rest today.",  # row 866
+    102: 'Heh… It does.',  # row 872
+    120: 'Ehehe. Ringo too～',  # row 889
+})
+S.setdefault(6, {}).update({
+    1: "I'll take my time tormenting\nyou, my sweet little kitty…",  # row 910
+    26: "That's playing dirty,\nna no da！",  # row 934
+    36: "He must've！ It's a clue,\nna no da！",  # row 944
+    49: "Right. You're up against\nKisshu. All five of you, go\nshow him what you've got！",  # row 956
+    55: "Wow, you can't see this many\nstars in Tokyo. Who knew\nthere were so many？",  # row 961
+    58: 'Uh-huh. We moved there when\nRingo was a baby. Big bro\nworks here, so Ringo came.',  # row 964
+    97: 'Yuki-chan, however you look,\nRingo will always be\nyour friend…',  # row 1002
+    134: '…Um, Ichigo onee-chan？\nCould we… shake hands？',  # row 1038
+    138: "Really, Ichigo！ You can't\nleave the rest of us out！",  # row 1042
+    145: "Yeah… Listen, I'm sorry.\nIf I'd been more careful,\nyour brother wouldn't have…",  # row 1049
+    154: "I'd hate to see my sister\nmake her friends sad.",  # row 1057
+    174: "Anyway, that settles it.\nStarting tomorrow, I'll\nwork you to the bone.",  # row 1077
+    185: "The girls have grown stronger.\nBut we still don't know what\nthe enemy can do.",  # row 1086
+    191: "Being kind doesn't make you\nweak. Let's do what we can.",  # row 1092
+    197: 'The cold zone underground？',  # row 1098
+    210: "Ding ding！ But can you beat\nhim now？ I've got one of\nyour best fighters here…",  # row 1111
+    215: "Hmm… Come take her place,\nIchigo, and maybe I'll\nthink about it.",  # row 1116
+    224: "…Sorry. I can't let Ringo\nget hurt because of us.\nAnd it's not just Ringo.",  # row 1125
+    236: 'Aw, you caught me. Oh well.\nI really do have her, though.',  # row 1137
+    250: "Okay！ Come on, everyone！\nWe're bringing her home！",  # row 1148
+    254: "I understand, but the aliens\nare based in that iceberg.\nWe can't rush in blindly.",  # row 1152
+    259: "Exactly. They spared her\nbecause they're after you.",  # row 1156
+    260: "Of course, that doesn't mean\nRingo-san is safe. We can't\ntake that for granted.",  # row 1157
+    274: "Congrats～ Thanks for being\nRingo's friend！ You made\nRingo so happy！",  # row 1170
+})
+S.setdefault(7, {}).update({
+    17: 'Well, if you insist, I suppose\nI could come along.',  # row 1188
+    42: "Ichigo onee-chan, Pudding's\nsorry for causing so much\ntrouble, na no da.",  # row 1213
+    45: "At least she won't wander\noff again, unlike a certain\nsomeone～",  # row 1216
+    58: "The bath is ready. Take turns,\nthen get a good night's rest\nfor tomorrow.",  # row 1229
+    89: '\u3000「Pudding, come with me？」\n\u3000「Never mind」',  # row 1260
+    96: "Even Ringo-san couldn't\nheal it completely.",  # row 1267
+    102: "I don't know why the aliens\nare breaking those rocks, but\nwe have to stop them first.",  # row 1273
+    104: "I didn't say it was wrong.\nI said we've got a job\nto do first.",  # row 1275
+    114: "I'll be fine after some rest.\nGet some sleep, too, Ringo.",  # row 1283
+    138: 'A snowy peak, na no da！',  # row 1306
+    159: 'You might meet an Aldabra\ntortoise if you equip the\n“Call Whistle.”',  # row 1326
+    175: 'You might meet an Aldabra\ntortoise if you equip the\n“Call Whistle.”',  # row 1342
+    186: 'You might meet an Aldabra\ntortoise if you equip the\n“Call Whistle.”',  # row 1353
+})
+S.setdefault(9, {}).update({
+    13: 'A painting of a cute animal.\nIts round eyes watch you.',  # row 1379
+})
+S.setdefault(10, {}).update({
+    4: 'Is something wrong？\nI might not be much help,\nbut would you like to talk？',  # row 1388
+    22: 'A painting of a cute animal.\nIts round eyes watch you.',  # row 1405
+    24: '\u3000「Just for a bit…」\n\u3000「No time for that！」',  # row 1407
+})
+S.setdefault(11, {}).update({
+    4: 'Is something wrong？\nI might not be much help,\nbut would you like to talk？',  # row 1416
+    14: 'Always prepared, na no da！\nAll Pudding brought was\nthis pair of pajamas.',  # row 1426
+    15: "All you brought was that tiny\nbackpack, Pudding？ Surely\nyou've packed too little.",  # row 1427
+    16: 'And you needed three\nhuge trunks？',  # row 1428
+    17: "A lady of my standing needs\na great many things. I doubt\nyou'd understand, Ichigo.",  # row 1429
+    37: 'Ringo was sick a lot,\nso Ringo missed a lot\nof school.',  # row 1449
+    40: 'Healthy means more time\nto play, na no da！',  # row 1452
+    41: 'Heh… True.',  # row 1453
+    53: '\u3000「Just for a bit…」\n\u3000「No time for that！」',  # row 1464
+})
+S.setdefault(14, {}).update({
+    3: 'Quite. A bit small for\na swim, though.',  # row 1545
+    9: "Haa… So fast, Ichigo-san…\nI finally… caught up…\nU-um, everyone's this way.",  # row 1551
+    11: 'You gave me quite a scare,\nheading off the wrong way\nlike that.',  # row 1553
+    20: "Zakuro-san's going\nall out again～",  # row 1562
+    33: 'Even the best spiker needs\na good set.',  # row 1575
+    38: 'Aw, it was nothing～\nRingo had fun too！',  # row 1580
+    39: "Heh… It's getting late.\nTime to head back.",  # row 1581
+    50: "Huh？ No, he's smiling.",  # row 1591
+    84: '…Please do.',  # row 1621
+    90: '…So those are the Mew Mews.\nHardly a match for me, but\nthey do have some talent.',  # row 1627
+    94: "？ What's up？",  # row 1631
+})
+S.setdefault(16, {}).update({
+    2: 'To “Flower Field”',  # row 1653
+    32: 'It was tough, but together\nwe had half the trouble and\ntwice the fun, na no da～',  # row 1682
+})
+S.setdefault(17, {}).update({
+    30: '…And how did you fare？\nAny clues？',  # row 1718
+    41: '…No…',  # row 1729
+    44: "Brrr～ It's getting cold～",  # row 1732
+    45: "Huh？ Yuki-chan's gone！",  # row 1733
+    56: '…And how did you fare？\nAny clues？',  # row 1744
+    67: '…No…',  # row 1755
+    70: "Brrr～ It's getting cold～",  # row 1758
+    71: "Huh？ Yuki-chan's gone！",  # row 1759
+    84: '…And how did you fare？\nAny clues？',  # row 1772
+    95: '…No…',  # row 1783
+    98: "Brrr～ It's getting cold～",  # row 1786
+    99: "Huh？ Yuki-chan's gone！",  # row 1787
+})
+S.setdefault(18, {}).update({
+    19: 'Yes. Take your time choosing,\nIchigo-san, okay？',  # row 1838
+    25: "It's… a trap. But there's\nalways a way through.",  # row 1844
+    41: "？ What's up？",  # row 1857
+})
+S.setdefault(19, {}).update({
+    6: "Brrr～ It's getting cold～",  # row 1875
+    15: "？ What's up？",  # row 1884
+})
+S.setdefault(20, {}).update({
+    4: "Fastest way？ Let them get\ncocky. Then show them\nwho's stronger.",  # row 1900
+    11: "I dread those words. You'll\ngo ahead even if I tell you\nnot to, won't you？",  # row 1907
+    16: 'How very “subtle.”',  # row 1912
+    40: 'I said a fair fight, right？\nRelax. All I did was stop\nyou from using items.',  # row 1936
+    94: 'We looked into it. Turns out\nthat pebble of yours has\nsomething to do with it.',  # row 1988
+})
+S.setdefault(21, {}).update({
+    8: "Well, you're an important\npart of this team, too.\nAlmost as important as I am.",  # row 2025
+    21: "Know what you're missing？",  # row 2037
+    23: 'Nope.',  # row 2039
+    25: "You've got the power. What\nyou're missing is…\n“confidence.”",  # row 2041
+    27: 'Sure, you slip up sometimes,\nbut we all see how hard\nyou try！',  # row 2043
+    28: 'You keep trying, Lettuce.\nYou never give up. I love\nthat about you.',  # row 2044
+    29: "B-but I'm just…",  # row 2045
+    30: "See？ There you go again…\nLettuce, I'm so glad we're\nfriends.",  # row 2046
+    66: 'You trust them. Ringo wishes\nshe had friends like that.',  # row 2081
+})
+S.setdefault(22, {}).update({
+    15: "Listen. Humanity's sins are\ntoo grave for me to grant\nyou a painless end.",  # row 2117
+    16: "First, feel every bit of\nthe Earth's pain. Then we'll\nrestore it to its true form.",  # row 2118
+    32: 'Bravo, Ichigo.',  # row 2134
+    33: "…Hm. One way to look at it.\nNow, have you said your\npiece？ Then let's begin.",  # row 2135
+    46: 'Ngh… Such power… And yet！',  # row 2147
+    55: "As long as someone still\nwants me as a friend…\nI won't give up！",  # row 2156
+    56: 'Heh… True.',  # row 2157
+    62: '…So warm… I can feel\ntheir hearts…',  # row 2163
+    66: 'Real power is faith in\nfriends… in people.',  # row 2167
+    95: "Aren't you jumping to\nconclusions？",  # row 2193
+    99: "Uncle… Never mind. I've\nlifted all “Source” limits.\nThe island dies in minutes.",  # row 2196
+    104: 'Was it all a lie？ Is that\nall your bonds are worth？',  # row 2201
+    108: "If not, it's over. And we're\nright in the middle of it…",  # row 2205
+    119: 'The “Source” is back in\nthe earth… Heh heh. Beyond\nmy expectations…',  # row 2216
+    126: "Perhaps I wanted one last\nglimpse of humanity's\npower to “believe.”",  # row 2223
+    135: 'He can rest in peace\nnow, right？',  # row 2232
+    144: "It's goodbye for now.\nBut…",  # row 2241
+})
+S.setdefault(24, {}).update({
+    9: "Puddiiing～ Where'd you go～\nI'm in so deep… I feel like\nI'm being watched～",  # row 2263
+})
+S.setdefault(26, {}).update({
+    2: 'To “Flower Field”',  # row 2309
+})
+S.setdefault(29, {}).update({
+    10: 'That gets rather technical.\nShall I explain how R-2000\ncommunicates？',  # row 2369
+    13: "It's easier to show you.\nCare to give it a try,\nIchigo-san？",  # row 2372
+    19: 'After that Chimera Anima\nincident, do be careful.',  # row 2378
+    48: 'Gotta get to the “cave”\npast “Mountain Path”…',  # row 2407
+})
+S.setdefault(30, {}).update({
+    1: 'Ugh～ So creepy at night～',  # row 2446
+    15: "Uuu～ I'm off my game, nya～",  # row 2460
+})
+S.setdefault(31, {}).update({
+    15: "I'm in so deep… I feel like\nI'm being watched～",  # row 2479
+    90: "Uuu～ I'm off my game, nya～",  # row 2553
+})
+S.setdefault(34, {}).update({
+    2: 'Gotta get to the “cave”\npast “Mountain Path”…',  # row 2577
+})
+S.setdefault(36, {}).update({
+    6: 'They say spirits roam\nwoods like these, seeking\nto make you one of them…',  # row 2594
+    17: 'It might only help you\nfeel better, but…',  # row 2604
+    22: 'They say spirits roam\nwoods like these, seeking\nto make you one of them…',  # row 2609
+    29: "I'm still scared, okay⁈",  # row 2616
+    30: 'Sigh… Very well.\nHere, take this.',  # row 2617
+    32: "It's no ordinary mirror.\nIt's said to protect\nits owner.",  # row 2619
+    34: 'How come only you got one⁈',  # row 2621
+})
+S.setdefault(37, {}).update({
+    3: 'Ichigo, do try to stay\nfocused as well.',  # row 2636
+    11: "All for that…？ I won't run\nor hide. Let her go！\nShe's got no part in this！",  # row 2644
+    19: 'Done already？ Come on,\nkeep me entertained.',  # row 2652
+    20: "Need motivation？ I'll pick\noff your friends one by one.\nParasite Anima, first…",  # row 2653
+    42: "…Oh well. I'll let you off\nfor today. See ya…",  # row 2674
+    48: "Yuki-chan's back！ Mission\naccomplished, na no da！",  # row 2680
+})
+S.setdefault(39, {}).update({
+    16: "Indeed. And it's a bit\ncramped for a game.",  # row 2728
+    25: "Zakuro-san's going\nall out again～",  # row 2737
+    39: 'Even the best spiker needs\na good set.',  # row 2751
+    44: 'Aw, it was nothing～\nRingo had fun too！',  # row 2756
+    45: "Heh… It's getting late.\nTime to head back.",  # row 2757
+    56: "Huh？ No, he's smiling.",  # row 2767
+    77: '…Please do.',  # row 2786
+    83: '…So those are the Mew Mews.\nHardly a match for me, but\nthey do have some talent.',  # row 2792
+})
+S.setdefault(44, {}).update({
+    38: "It matches my favorite.\nI do hope you'll use it.",  # row 2891
+    56: "You like it？ It's yours.",  # row 2909
+})
+S.setdefault(46, {}).update({
+    2: "Keep it up！ Let's beat\nMint onee-chan's team！\nGo, go, na no da！",  # row 2941
+    3: "Don't run！ You'll fa…",  # row 2942
+    17: 'One must make time for rest\nto have the strength to act\nwhen it counts.',  # row 2956
+})
+S.setdefault(49, {}).update({
+    5: 'Face me, nya！',  # row 3019
+})
+S.setdefault(51, {}).update({
+    4: "Hey, you listening？ We're\ngetting a reading off the\ncharts at the spring ahead.",  # row 3045
+    30: 'It stirs memories that have\nlain dormant in us for ages.',  # row 3070
+    68: "Oh… Those eyes…\nA warrior's eyes.",  # row 3106
+    82: "Ringo… Yeah, we are！\nLet's show him what our\nfriendship can do！",  # row 3120
+    101: "Oh. So you're the one.\nYou're good, but you're\nno match for me.",  # row 3137
+    111: "…I won't miss.",  # row 3144
+    112: "…You've rather annoyed me.",  # row 3145
+    117: 'Oho, risking your life for\na friend… Beautiful. What\na beautiful friendship.',  # row 3149
+    122: "Wh-what's this…？\nSo much power…",  # row 3154
+    129: '⁈ Big bro…\nBlood…',  # row 3160
+})
+S.setdefault(62, {}).update({
+    0: 'Splendid. Most of the credit\nis mine, of course. Still,\nyou did play a part.',  # row 3250
+    1: "Well done. Now I see what\nthey mean by “We're here\nto support one another.”",  # row 3251
+    3: 'The world would be a better\nplace if we all did that.\nShall we do our part？',  # row 3253
+})
+S.setdefault(63, {}).update({
+    2: 'To “Flower Field”',  # row 3264
+    32: 'It was tough, but together\nwe had half the trouble and\ntwice the fun, na no da～',  # row 3293
+})
+S.setdefault(68, {}).update({
+    8: "Oh！ Did you get all the\nanimal data？ If you're\nstill missing some…",  # row 3338
+    9: 'Now you can roam the island\nfreely in “Explore Mode.”\nGive it a try♪',  # row 3339
+})
+S.setdefault(78, {}).update({
+    12: 'The end is in sight.',  # row 3455
+})
+S.setdefault(83, {}).update({
+    11: 'Awful… Why would\nanyone do this⁈',  # row 3516
+})
+S.setdefault(86, {}).update({
+    7: 'The end is in sight.',  # row 3542
+    10: "Let's keep it up, na no da！",  # row 3545
+    20: 'Why do you always\ndo this⁈',  # row 3555
+})
+S.setdefault(87, {}).update({
+    7: 'The end is in sight.',  # row 3570
+    10: "Let's keep it up, na no da！",  # row 3573
+    20: 'Why do you always\ndo this⁈',  # row 3583
+})
+S.setdefault(94, {}).update({
+    7: 'The end is in sight.',  # row 3648
+    10: "Let's keep it up, na no da！",  # row 3651
+    20: 'Why do you always\ndo this⁈',  # row 3661
+    26: 'The “Zap Shroom” from\nRanger Forest！ If we could\npin it down with that…',  # row 3666
+    31: 'Maybe the “Zap Shroom” from\nRanger Forest could stop it\nin its tracks…',  # row 3670
+    34: 'Use that thing！ Zap it with\nthe “Zap Shroom,” na no da！',  # row 3673
+})
+S.setdefault(95, {}).update({
+    7: 'The end is in sight.',  # row 3693
+    10: "Let's keep it up, na no da！",  # row 3696
+    20: 'Why do you always\ndo this⁈',  # row 3706
+    26: 'The “Zap Shroom” from\nRanger Forest！ If we could\npin it down with that…',  # row 3711
+    31: 'Maybe the “Zap Shroom” from\nRanger Forest could stop it\nin its tracks…',  # row 3715
+    34: 'Use that thing！ Zap it with\nthe “Zap Shroom,” na no da！',  # row 3718
+})
+S.setdefault(97, {}).update({
+    1: "No luck here, I'm afraid.\nOn we go, Ichigo.",  # row 3737
+    3: "No luck here, na no da！\nLet's look somewhere else.\nWe can do this together～",  # row 3739
+    11: "No luck here, I'm afraid.\nOn we go, Ichigo.",  # row 3746
+    13: "No luck here, na no da！\nLet's look somewhere else.\nWe can do this together～",  # row 3748
+})
+S.setdefault(98, {}).update({
+    1: "No luck here, I'm afraid.\nOn we go, Ichigo.",  # row 3760
+    3: "No luck here, na no da！\nLet's look somewhere else.\nWe can do this together～",  # row 3762
+})
+S.setdefault(99, {}).update({
+    7: "No luck here, I'm afraid.\nOn we go, Ichigo.",  # row 3780
+    9: "No luck here, na no da！\nLet's look somewhere else.\nWe can do this together～",  # row 3782
+})
+S.setdefault(106, {}).update({
+    3: "I think something's here…",  # row 3827
+})
+S.setdefault(110, {}).update({
+    3: "I think something's here…",  # row 3852
+})
+S.setdefault(113, {}).update({
+    3: "I wanted to let you know\nI've adjusted the comm link.",  # row 3879
+    4: 'You can now use “Item Trade”\nright here, without going\nall the way to the cottage.',  # row 3880
+    6: 'Just place R-2000 in this\ndevice. Then you can trade\nwhenever you like.',  # row 3882
+    15: 'Ichigo, do try to stay\nfocused as well.',  # row 3891
+    30: '\u3000「Pudding, come with me？」\n\u3000「Never mind」',  # row 3906
+})
+S.setdefault(118, {}).update({
+    3: 'Why the long face？\nChin up, Ichigo.\nOnward we go！',  # row 3959
+    9: "Yeah, let's.",  # row 3965
+    10: 'Only one way to go.\n…Ichigo, you okay？',  # row 3966
+})
+S.setdefault(131, {}).update({
+    4: "It's the rangers' cottage.\nAnyway, what's wrong？",  # row 4096
+    6: "It's the rangers' cottage.\nAnyway, what's wrong？",  # row 4098
+    13: 'The woods out front are\nfull of useful things,',  # row 4104
+    14: 'and anything you pick will\nbe back the next day.\nTake a look around.',  # row 4105
+})
+S.setdefault(132, {}).update({
+    4: "It's the rangers' cottage.\nAnyway, what's wrong？",  # row 4119
+    6: "It's the rangers' cottage.\nAnyway, what's wrong？",  # row 4121
+    23: 'I mean all of you. It has to\nbe all of you. So please…\ncome back safe.',  # row 4136
+    37: 'The woods out front are\nfull of useful things,',  # row 4149
+    38: 'and anything you pick will\nbe back the next day.\nTake a look around.',  # row 4150
+})
+S.setdefault(135, {}).update({
+    0: 'Gotta get to the “cave”\npast “Mountain Path”…',  # row 4171
+})
+S.setdefault(136, {}).update({
+    3: "I knew you'd come alone.\nWhat a good girl, Ichigo…\nWant a kiss as a reward？",  # row 4180
+    8: "You're stronger. But it'll\ntake more than that to\nbeat me.",  # row 4185
+    24: "（Friends…？ Oh, right…\nYou don't need a reason\nto help a friend.",  # row 4201
+    25: 'Friends help each other.\nThey trust each other. But\nI tried to do it alone…）',  # row 4202
+    33: 'Lean on us a little more.',  # row 4210
+    39: "One last fight, I think.\nLet's show them what\nwe can do.",  # row 4216
+    43: 'Playing it cool.',  # row 4220
+    49: "Wow！ That's our Akasaka-san！",  # row 4226
+})
+S.setdefault(224, {}).update({
+    7: 'Two rooms sleep two, and one\nsleeps four. Please take the\nbig one and one double.',  # row 4245
+    14: "Enough！ I'll decide\nwho sleeps where.",  # row 4252
+    57: 'You might meet an Aldabra\ntortoise if you equip the\n“Call Whistle.”',  # row 4295
+    73: 'You might meet an Aldabra\ntortoise if you equip the\n“Call Whistle.”',  # row 4311
+    84: 'You might meet an Aldabra\ntortoise if you equip the\n“Call Whistle.”',  # row 4322
+    98: 'Thank you. Seeing you all\nsmile makes it well worth\nthe effort.',  # row 4336
+    105: "Oh, right！ Ringo, didn't you\nsay you came here to visit\nyour brother？",  # row 4342
+    114: "Wow！ That's our Akasaka-san！",  # row 4351
+    120: 'Ryou and I will look into it.\nIn the meantime, please stay\ntogether as much as you can.',  # row 4356
+    132: "Yes. I think Ringo-san's\npendant has something to do\nwith…",  # row 4367
+    153: '『We could all learn from\nher strength.』',  # row 4384
+    155: "Well, let's leave it at that.\nWhy don't we each take some\ntime for ourselves？",  # row 4386
+    164: "It's nothing fancy. I use\nFrench chocolate and plenty\nof butter and eggs.",  # row 4395
+    189: "Ah, those are for visitors\nto wear here at CNPJ. You\ncan't take them home,",  # row 4418
+    190: 'but you can have your picture\ntaken in them as a keepsake\nof your visit.',  # row 4419
+    193: "Ah, those are for visitors\nto wear here at CNPJ. You\ncan't take them home,",  # row 4422
+    194: 'but you can have your picture\ntaken in them as a keepsake\nof your visit.',  # row 4423
+    196: "Hehe, true. It's a kind of\ntraditional Japanese dress.",  # row 4425
+    197: 'Never seen one, na no da.',  # row 4426
+    203: 'Good luck, you two！',  # row 4432
+    241: 'An entire island set aside\nas a paradise for animals.\nQuite extraordinary, really.',  # row 4469
+    244: 'What does CNPJ stand for？',  # row 4472
+    257: '…This is “CNPJ.” An entire\nisland set aside as a\nparadise for animals.',  # row 4484
+    259: 'What does CNPJ stand for？',  # row 4486
+    271: 'This is “CNPJ.” An entire\nisland set aside as a\nparadise for animals.',  # row 4497
+    273: 'What does CNPJ stand for？',  # row 4499
+})
+S.setdefault(225, {}).update({
+    0: "…And that's the whole story.\nI know it's a lot to take in.\nPlease believe me, though.",  # row 4509
+    1: "We're doing this for more\nthan just ourselves.",  # row 4510
+    8: 'Excuse me！ How dare you\nignore us⁉',  # row 4516
+    16: 'But then Ringo met Ichigo\nonee-chan and made friends\nand learned to transform…',  # row 4524
+    17: 'So Ringo wants to use this\npower to protect the island\nyou love so much.',  # row 4525
+    28: 'I was wrong to jump to\nconclusions. Please forgive\nmy rudeness.',  # row 4536
+    35: "Everything they've done so\nfar may have been part of\nthat search.",  # row 4543
+    42: "Luckily, it's just us rangers\nand a few other staff on\nthe island.",  # row 4550
+    43: "I'll tell the rangers to stay\nout of the girls' way. Please\nbrief the higher-ups.",  # row 4551
+    63: 'Oh, right. Remember those\n“souvenir photos”？ I got\nthat set up.',  # row 4571
+    110: "We've learned the iceberg\nhas five floors. It's made\nof ice, as you can see,",  # row 4612
+    119: "Don't worry. At that size,\nit shouldn't be too hard\nto find your way around.",  # row 4621
+    145: "Okay！ Come on, everyone！\nWe're bringing her home！",  # row 4646
+})
+S.setdefault(241, {}).update({
+    8: "Well, you're an important\npart of this team, too.\nAlmost as important as I am.",  # row 4668
+    22: '（Ugh, rich people…）',  # row 4681
+    29: 'Well, excuse me for not\nlooking good in designer\nclothes！',  # row 4688
+    30: 'No need to be embarrassed.\nWe all have our “limits,”\nafter all.',  # row 4689
+    34: "I knew I'd picked well.",  # row 4693
+    39: "It matches my favorite.\nI do hope you'll use it.",  # row 4698
+    44: "\u3000「What's today's snack？」\n\u3000「Is it Mew Aqua？」\n\u3000「Never mind」",  # row 4703
+    66: "Besides, if the aliens wanted\nit, they'd have taken it by\nnow. You worry too much.",  # row 4724
+})
+S.setdefault(242, {}).update({
+    3: "Know what you're missing？",  # row 4734
+    5: 'Nope.',  # row 4736
+    7: "You've got the power. What\nyou're missing is…\n“confidence.”",  # row 4738
+    9: 'Sure, you slip up sometimes,\nbut we all see how hard\nyou try！',  # row 4740
+    10: 'You keep trying, Lettuce.\nYou never give up. I love\nthat about you.',  # row 4741
+    11: "B-but I'm just…",  # row 4742
+    12: "See？ There you go again…\nLettuce, I'm so glad we're\nfriends.",  # row 4743
+    22: 'Oh, Ichigo-san. I tried\nmaking something new…',  # row 4753
+    32: 'Oh, no, not yet. I wanted\nyou to have the first slice…\nIs that all right？',  # row 4763
+    47: "\u3000「What's today's snack？」\n\u3000「Is it Mew Aqua？」\n\u3000「Never mind」",  # row 4779
+})
+S.setdefault(244, {}).update({
+    12: 'Here, if you like…',  # row 4862
+    14: "Don't want it？",  # row 4864
+    26: "You like it？ It's yours.",  # row 4876
+    36: "\u3000「What's today's snack？」\n\u3000「Is it Mew Aqua？」\n\u3000「Never mind」",  # row 4884
+    56: 'Heh… I am.',  # row 4903
+})
+S.setdefault(245, {}).update({
+    6: 'You trust them. Ringo wishes\nshe had friends like that.',  # row 4914
+    29: 'But no throwing it away,\nokay？',  # row 4937
+    35: "Eat too much and you'll\nget a nosebleed～",  # row 4943
+    49: 'Ehehe. Ringo too～',  # row 4956
+})
+S.setdefault(246, {}).update({
+    17: 'There are two kinds of skills.\nSome give constant bonuses.\nSome only work in battle.',  # row 4977
+    18: 'In battle, you can use a\nskill like “Dodge” in place\nof your normal attack.',  # row 4978
+    24: "It's like equipping a weapon.\nPress △ and choose “Skills”\nfrom the menu.",  # row 4984
+    27: 'You start with a few skills.\nSomeone else has to teach\nyou the rest.',  # row 4987
+    29: 'Get to know them better.\nThe rest is timing.',  # row 4989
+    60: 'Visitors can wear that dress\nfor souvenir photos.',  # row 5019
+    82: 'Can you tell？ They just\ngave my costume idea the\ngo-ahead！',  # row 5041
+    94: 'Pick one of your costumes,\nthen choose who gets\nto wear it.',  # row 5053
+    100: '…R-2000 saves your photos.\nTalk to R-2000 and select\n“Memory Album”',  # row 5059
+    101: 'to view them anytime. Just\nremember, R-2000 has limited\nspace for photos.',  # row 5060
+    116: 'Pick one of your costumes,\nthen choose who gets\nto wear it.',  # row 5074
+    122: '…R-2000 saves your photos.\nTalk to R-2000 and select\n“Memory Album”',  # row 5080
+    123: 'to view them anytime. Just\nremember, R-2000 has limited\nspace for photos.',  # row 5081
+    142: 'Pick one of your costumes,\nthen choose who gets\nto wear it.',  # row 5099
+    148: '…R-2000 saves your photos.\nTalk to R-2000 and select\n“Memory Album”',  # row 5105
+    149: 'to view them anytime. Just\nremember, R-2000 has limited\nspace for photos.',  # row 5106
+    172: 'Pick one of your costumes,\nthen choose who gets\nto wear it.',  # row 5128
+    174: 'Dress everyone, then\nsnap a photo.',  # row 5130
+    178: '…R-2000 saves your photos.\nTalk to R-2000 and select\n“Memory Album”',  # row 5134
+    179: 'to view them anytime. Just\nremember, R-2000 has limited\nspace for photos.',  # row 5135
+    198: 'Dunno where, but you need\nto find… Aye-aye,',  # row 5153
+})
+S.setdefault(247, {}).update({
+    10: "That's kind of you. I'll make\nit worth the wait. Good luck\nout there, Ichigo-san！",  # row 5169
+    21: "That's the way they are.",  # row 5180
+    23: "Hehe, true. It's a kind of\ntraditional Japanese dress.",  # row 5182
+    24: 'Never seen one, na no da.',  # row 5183
+    39: 'We record that DNA data as\n“Item Points.” You can trade\nthose points for items.',  # row 5198
+    43: "Oh, and… once you have an\nanimal's DNA data, you can\ncheck its “Item Points”",  # row 5202
+})
+S.setdefault(248, {}).update({
+    1: "？ What's up？",  # row 5207
+})
+S.setdefault(254, {}).update({
+    6: 'The cold zone underground？',  # row 5226
+    19: "Ding ding！ But can you beat\nhim now？ I've got one of\nyour best fighters here…",  # row 5239
+    25: "Hmm… Come take her place,\nIchigo, and maybe I'll\nthink about it.",  # row 5244
+    34: "…Sorry. I can't let Ringo\nget hurt because of us.\nAnd it's not just Ringo.",  # row 5253
+    43: 'Aw, you caught me. Oh well.\nI really do have her, though.',  # row 5262
+    53: "I understand, but the aliens\nare based in that iceberg.\nWe can't rush in blindly.",  # row 5272
+    58: "Exactly. They spared her\nbecause they're after you.",  # row 5276
+    59: "Of course, that doesn't mean\nRingo-san is safe. We can't\ntake that for granted.",  # row 5277
+    66: 'Gotta get to the “cave”\npast “Mountain Path”…',  # row 5284
+    69: 'I mean all of you. It has to\nbe all of you. So please…\ncome back safe.',  # row 5287
+})

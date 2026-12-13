@@ -21,11 +21,13 @@ ChatGPT/Codex reviewed all 5,294 sheet rows against the Japanese in script order
 
 267 voting cards cover 384 rows. The other 4,910 rows retain current wording. Matching Japanese, English and proposal share a vote. Different replies to identical Japanese can still have separate votes, e.g. Zakuro at 732, 1453 and 4903. Review paired changes together, especially 94/95, 3879/3880, 4201/4202, 4509/4510 and 4550/4551.
 
-Local files under `work/polish_dec/` are `review.csv` (live decisions), `snapshot.json` (all original English), `proposals.tsv` (initial drafts) and `test.py` (isolated submission test). Resume an existing ballot with `python -X utf8 tools/polish_vote.py vote work/polish_dec --port 8876` if offline. Do not re-export over votes. The adapter uses the shared skill's voting UI and project codec. Keep the CSV closed in Excel while submitting.
+Local files under `work/polish_dec/` are `review.csv` (submitted decisions), `snapshot.json` (all original English), `proposals.tsv` (initial drafts) and `test.py` (isolated submission test). The adapter uses the shared skill's voting UI and project codec. The ballot is closed. Preserve this export and use a new directory for future reviews.
 
 All drafts passed encoding, control code and width checks. The script allocator accepted them individually and together in memory. A separate test ballot saved decisions, comments and custom wording. The live page returned 384 checked rows over 12 chapters. Baseline `tools/check.py` passed. Only the seven earlier previews below were visually checked in-game this session.
 
-Pending user votes. Before insertion, reconcile related choices and comments, verify against fresh source, recheck selected combinations and custom wording, and return revisions for approval. Close only this ballot's server after confirming saved votes. Game files and releases unchanged.
+Final outcome on 2026-12-13: all 384 occurrences approved with no changes or comments. Verified the browser, saved ballot and explicit user confirmation. Archived the submitted ballot and pre-change export under `work/v16/`. Compared every proposed string against the original ballot and every current line against the snapshot before applying. The fresh post-build export matched the expected 384 changes exactly, including every repeated copy, with zero skipped memory lines.
+
+The v1.6 cold boot reached the opening scene in normal play, including Akasaka's revised row 6 at frame 7350. The debug previews covered 6, 83, 409, 1429, 2167, 3144, 4693, 204, 133 and 584. Row 409 was repeated first to avoid a stale portrait from a preceding dialogue box. These were sample checks. See [status](status.md) for packaging and verification.
 
 ## Earlier spot check · 2026-12-13
 

@@ -1,10 +1,11 @@
 # Status
 
-## 2026-12-13 review
+## 2026-12-13 · v1.6 ready locally
 
-Full dialogue pass complete over 5,294 rows. [Coverage and restart instructions](final-polish.md). Awaiting 267 votes covering 384 proposed rows at http://127.0.0.1:8876/ (local `work/polish_dec/review.csv`, launch PID 33372, verify before stopping). No changes applied. Resolve comments and linked boxes before building.
-
-Targeted [English and graphics polish review](final-polish.md) of 20fbe98. Seven dialogue drafts previewed in PCSX-Redux, menu drafts trial-built in memory. Pending user picks. No translation, graphics or release changes.
+- [Full dialogue review](final-polish.md) complete. All 267 cards approved without edits or comments. Applied 384 scene overrides, verified the entire export and closed the voting server. Separate EXE menu and graphics suggestions remain unapplied.
+- Built and injected D_SCE.BIN (SHA-1 8e3d321a17ddb49412c2b33c9e334c637478b018) into verified v1.5 Track 1. EXE unchanged. Clean Japanese Track 1 CRC32 DDC80CE1 → BFA06A7A, SHA-1 e8ebe188858414ecda8fb16320802c25bbdca2b8. Xdelta 3.1.0 round trip matched byte for byte. Patch CRC32 77708353, 841,001 bytes.
+- Project checks, PCSX-Redux cold boot, new game, sample dialogue boxes and four PS1 hardware checks passed. No full playthrough. QA at `work/qa/smoke_v16`, `work/qa/v16_open`, `work/qa/warp/v16` and `work/qa/warp/v16_book`.
+- Verified `release/TokyoMewMew_EN_v1.6.zip` contains the patch and readme only. Updated `release/rhdn/rhdn_submission.txt`, added `rhdn_update_v1.6.txt` and versioned title and airport images. Release artifacts stay local. Hosting, download URL and public posting remain pending.
 
 ## Done
 - All dialogue: 256 script entries in D_SCE.BIN (every branch), name tags, overflow relocation.
