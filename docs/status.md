@@ -1,5 +1,9 @@
 # Status
 
+## 2026-12-13 review
+
+Targeted [English and graphics polish review](final-polish.md) of 20fbe98. Seven dialogue drafts previewed in PCSX-Redux, menu drafts trial-built in memory. Pending user picks. No translation, graphics or release changes.
+
 ## Done
 - All dialogue: 256 script entries in D_SCE.BIN (every branch), name tags, overflow relocation.
 - EXE text: menus, items, skills + descriptions, save/load messages and errors, profiles, album, trade, guidebook (88 topics + movie list), animal encyclopedia (42 animals), cast list, ranger diary.
