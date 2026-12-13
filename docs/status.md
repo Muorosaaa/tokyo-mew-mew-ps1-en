@@ -1,6 +1,13 @@
 # Status
 
-## 2026-12-13 · v1.7 ready locally
+## 2026-12-13 · Hold v1.7 for a forest transition fix
+
+- DuckStation Qt 0.1.13173, portable test in `work/qa/duck17`, booted the release CHD directly with SCPH-5500 and a copy of the user card. Verified the English title and airport opening, slot 02, field items, battle help including both lines of Special, victory, Mint and Zakuro level ups and return to the field. No full playthrough or audio check. Original card and CHD hashes unchanged.
+- Slot 01 first went black during accelerated loading with an instruction read failure (see v17.log). It loaded at normal speed. Going south from Strolling Woods into Forest of Truth then hung at a black screen. PCSX-Redux reproduced this on the release CUE with tools/routes/strolling_exit.txt, stopping after f006160. v1.6 passed. Reverting D_SYSTEM 33 or 83 individually did not help. Reverting 85 alone worked.
+- Temporary **test only** `work/v17/fitexit.chd` (SHA-256 9f0d5f860cedc8b75de1ffe412654d57e4c6b397a39611d8ad866df380b024a9) used the normal lead-limited greedy packer for D_SYSTEM 85. Its 904-byte slot and peak lead 1665 are unchanged. Verified identical decompressed data and no other archive differences. PCSX-Redux passed. DuckStation entered Forest of Truth, returned to Strolling Woods, entered again and opened the field menu. Evidence in work/qa/duck17/forest.png, return.png and reentry.png.
+- Before publishing, exclude 85 from g_polish.OPTIMAL, check the other location transitions and repeat slot 01 loading. Regenerate disc, patch, hashes, ZIP, CHD and submission material together. This test did not replace the release.
+
+## 2026-12-13 · v1.7 local build
 
 - Project checks and all four PS1 disc checks passed, including EDC/ECC for all 250,846 data sectors.
 - All 24 graphics and menu cards approved. No comments or edits in the submission. The later M61 vote replaces its original three lines with two. Verified all 256 menu entries against the previous build plus the approved changes to 24 entries. The v1.6 dialogue archive is unchanged. Voting server stopped.
