@@ -1,12 +1,13 @@
 # Status
 
-## 2026-12-13 · Graphics and menu review
+## 2026-12-13 · v1.7 ready locally
 
-Drafts only. The [local review](http://127.0.0.1:8877/) has 3 graphics sets and 21 menu decisions for 24 EXE entries. Local server launched as PID 31200. Verify the process and port before stopping it after submission. Restart from the project root with `python -X utf8 work/menu_review/serve.py 8877` if needed. Read `work/menu_review/votes.json` against `cards.json` and resolve edits and comments before applying. Ignore `test_votes.json`, which is an isolated server test.
-
-`tools/menu_preview.py` reproduces the preview from the unchanged v1.6 build using Verdana Bold on Windows. The G1, G2 and G3 PNG comparisons in `work/menu_review/` show current on the left, proposed on the right. These are decoded assets on a neutral background. The menu drafts passed the in-memory EXE check. Both copies of each banner match and all have clear margins. Boot changes affect only three text-edge colors. No changes to translation sources, production graphics, the playable disc or release. Live screen verification awaits decisions.
-
-Temporary pack test passed for all 18 D_SYSTEM entries (0, 33, 55, 83–97). The faster probe used the existing optimal compressor at the original lead as the first candidate inside build_gfx.build with leadlimit=True, retaining the normal fallback and decode verification. No entries skipped. Stopped the redundant slower probe. Confirmed v1.6 Track 1 SHA-1 unchanged. The page rendered all 24 cards and six comparison images. Test submissions used a separate port and file.
+- Project checks and all four PS1 disc checks passed, including EDC/ECC for all 250,846 data sectors.
+- All 24 graphics and menu cards approved. No comments or edits in the submission. The later M61 vote replaces its original three lines with two. Verified all 256 menu entries against the previous build plus the approved changes to 24 entries. The v1.6 dialogue archive is unchanged. Voting server stopped.
+- Rebuilt the six name labels, startup reminder and both copies of all 15 banners. Matched the ballot pixels and checked all 18 D_SYSTEM entries against the original slots and peak decompression leads. No skips or unrelated archive changes. Rebuild from the local v1.6 backup with `python -X utf8 tools/build_polish.py work/v17/D_SYSTEM.BIN`. Set TMM_VERDANA_BOLD if Verdana Bold is outside the Windows Fonts folder.
+- PCSX-Redux cold boot, new game, slot 02 load and battle help in `work/qa/v17_approvedopen` and `work/qa/v17_approved`. Special shows both lines at frame 8640. Sampled field menus on the earlier candidate. No full playthrough or console test. See [QA notes](skill-gotchas.md) for the route.
+- Clean Track 1 CRC32 DDC80CE1 → 8776EA75, SHA-1 cf36f849a9a9d07fc43578d7fea61804893217e3. Verified Xdelta round trip. Patch CRC32 CCFA48C0, 838,116 bytes. ZIP SHA-256 1b30938214bd8e24753e14aa03cfebc332a03c4b45d57451c75f10a6676d70cd.
+- Verified `release/TokyoMewMew_EN_v1.7.zip` contains only the patch and README. Updated RHDN submission, v1.7 update copy and six versioned screenshots locally. Hosting and posting remain pending. Boot the rebuilt CUE. Existing CHD untouched.
 
 ## 2026-12-13 · v1.6 ready locally
 

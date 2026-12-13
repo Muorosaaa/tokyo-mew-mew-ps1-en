@@ -1,5 +1,7 @@
 # Decisions
 
+- **v1.7 graphics and menus (2026-12-13)** All 24 cards approved without comments. Use the three art sets and 21 menu proposals across 24 EXE entries. A follow-up vote supersedes M61 because the command help window displays two lines. The approved lines are “Spend “Spirit” on a powerful move.” and “Some moves require teammates.” Keep the short Ice Lair floor labels.
+
 - **v1.6 dialogue (2026-12-13)** The user approved all 267 proposals covering 384 occurrences and confirmed there were no comments or revisions. Apply the exact voted wording by entry and line. The separate menu and graphics suggestions were outside this ballot.
 
 - **Names and honorifics:** keep the original Japanese names (Ichigo, Mint, Lettuce, Pudding, Zakuro, Ringo, Ryou Shirogane, Keiichiro Akasaka, Mashio Akai, Kisshu, Gateau du Roi) and honorifics (-san, -kun, onee-chan, onee-sama). Pudding keeps "na no da", Ichigo keeps "nya". (User, at project start.)

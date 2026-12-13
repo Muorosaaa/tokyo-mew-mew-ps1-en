@@ -67,6 +67,11 @@ def build_exe():
     print('system text block: %d bytes free'%free)
     import jpblock,limits
     for S,N,mod,lim,ex in ((0x107e9,256,'blk_menu',limits.menu,range(215,244)),(0x12606,256,'blk_items',limits.items,()),(0x13d86,255,'blk_skills',31.9,()),(0x1c61c,192,'blk_skilldesc',limits.skilldesc,())):
+        if mod=='blk_menu':
+            raw=jpblock.read_raw(nd,S,N)
+            for i in range(58,64):
+                key=jpblock.dec(raw[i])
+                assert importlib.import_module(mod).TR[key].count('\n')<=1, ('battle help',i)
         nd,iss=jpblock.apply(nd,S,N,importlib.import_module(mod).TR,lim,ex)
         assert not iss,(mod,iss)
         print('block %s ok'%mod)

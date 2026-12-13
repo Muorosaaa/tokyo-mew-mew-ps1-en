@@ -49,6 +49,8 @@ Row numbers follow TokyoMewMew_script_proofread.xlsx. Each break in the draft is
 
 ## Menu comparison sheet
 
+These are the initial review notes. The v1.7 ballot and the follow-up vote on Special supersede the drafts and pending tasks below. See [decisions](decisions.md) and [release checks](status.md).
+
 | Where | Current | Draft |
 |---|---|---|
 | Switch | Swap with “Standby.” | Swap with a reserve member. |

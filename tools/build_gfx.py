@@ -16,7 +16,11 @@ def build(arc,jobs,out,leadlimit=False):
         G=Gfx(path,full); fn(G); repl[i]=bytes(G.d)
         assert len(repl[i])==len(full)
     import inplace
-    new,rep=inplace.inplace(orig,repl,hdr,leadlimit); over=-sum(a-b for _,a,b in rep if isinstance(_,int)); extra=[]
+    optimal_first=()
+    if arc=='D_SYSTEM':
+        import g_polish
+        optimal_first=g_polish.OPTIMAL
+    new,rep=inplace.inplace(orig,repl,hdr,leadlimit,optimal_first=optimal_first); over=-sum(a-b for _,a,b in rep if isinstance(_,int)); extra=[]
     print('  skipped',[x[1] for x in rep if x[0]=='SKIPPED'])
     for x in rep:
         if x[0]=='SKIPPED': repl[x[1]]=None
@@ -64,8 +68,9 @@ def _chain(J,extra):
         J[f]=(lambda G,a=J[f],b=fn:(a(G),b(G))) if f in J else fn
     return J
 def system_jobs():
-    import g_batch1,g_sfx6
-    return _chain(g_batch1.JOBS,g_sfx6.SYS)
+    import g_batch1,g_sfx6,g_polish
+    jobs=_chain(g_batch1.JOBS,g_sfx6.SYS)
+    return _chain(jobs,{n:(lambda g,n=n:g_polish.apply(g,n)) for n in g_polish.ENTRIES})
 def unit_jobs():
     import g_sfx3,g_sfx6
     return _chain(g_sfx3.UJOBS,g_sfx6.UNIT)
@@ -73,7 +78,8 @@ if __name__=='__main__':
     import g_batch1,g_batch3
     t=time.time()
     which=sys.argv[1:] or ['D_SYSTEM','D_EFFECT','D_UNIT']
-    if 'D_SYSTEM' in which: print('D_SYSTEM',build('D_SYSTEM',system_jobs(),_ROOT+'/build/D_SYSTEM.BIN',True),round(time.time()-t))
+    if 'D_SYSTEM' in which:
+        print('D_SYSTEM',build('D_SYSTEM',system_jobs(),_ROOT+'/build/D_SYSTEM.BIN',leadlimit=True),round(time.time()-t))
     if 'D_EFFECT' in which:
         print('D_EFFECT',build('D_EFFECT',effect_jobs(),_ROOT+'/build/D_EFFECT.BIN',True),round(time.time()-t))
 

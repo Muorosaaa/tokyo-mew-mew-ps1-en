@@ -2,7 +2,7 @@ import os as _os; _ROOT=_os.path.dirname(_os.path.dirname(_os.path.abspath(__fil
 import struct,sys; sys.path.insert(0,_ROOT+'/tools')
 import repack
 EXACT=True   # set False to reproduce builds made before 2026-11-09
-def inplace(orig,repl,hdr=None,leadlimit=False):
+def inplace(orig,repl,hdr=None,leadlimit=False,*,optimal_first=()):
     """write recompressed entries at their ORIGINAL offsets (no entry moves). returns (bytes, report)"""
     n,o=repack.entries(orig); out=bytearray(orig); rep=[]
     starts=sorted(set(o))
@@ -14,7 +14,17 @@ def inplace(orig,repl,hdr=None,leadlimit=False):
             import lzlead
             ml=lzlead.lead_profile(orig,s+4,0)
             ok=None
-            for tol in (0,2,4,6):
+            if i in optimal_first:
+                import lzopt2
+                ok=lzopt2.compress_lead(data,ml,slot)
+                if ok is None:
+                    # A different parse can align the final flag byte without
+                    # relaxing the original lead (D_SYSTEM 84 has no slack).
+                    ok=lzopt2.compress_lead(data,ml,slot,tries=8)
+                if ok is not None:
+                    assert lzlead.lead_profile(ok,0,0)<=ml
+                    rep.append(('opt',i,0))
+            for tol in (() if ok is not None else (0,2,4,6)):
                 for m in range(-8,64):
                     c=lzlead.compress(data,ml-m)
                     if lzlead.lead_profile(c,0,0)<=ml+tol and 4+len(c)<=slot: ok=c; break
