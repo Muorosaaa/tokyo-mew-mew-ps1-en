@@ -7,7 +7,8 @@
 - Rebuilt the six name labels, startup reminder and both copies of all 15 banners. Matched the ballot pixels and checked all 18 D_SYSTEM entries against the original slots and peak decompression leads. No skips or unrelated archive changes. Rebuild from the local v1.6 backup with `python -X utf8 tools/build_polish.py work/v17/D_SYSTEM.BIN`. Set TMM_VERDANA_BOLD if Verdana Bold is outside the Windows Fonts folder.
 - PCSX-Redux cold boot, new game, slot 02 load and battle help in `work/qa/v17_approvedopen` and `work/qa/v17_approved`. Special shows both lines at frame 8640. Sampled field menus on the earlier candidate. No full playthrough or console test. See [QA notes](skill-gotchas.md) for the route.
 - Clean Track 1 CRC32 DDC80CE1 → 8776EA75, SHA-1 cf36f849a9a9d07fc43578d7fea61804893217e3. Verified Xdelta round trip. Patch CRC32 CCFA48C0, 838,116 bytes. ZIP SHA-256 1b30938214bd8e24753e14aa03cfebc332a03c4b45d57451c75f10a6676d70cd.
-- Verified `release/TokyoMewMew_EN_v1.7.zip` contains only the patch and README. Updated RHDN submission, v1.7 update copy and six versioned screenshots locally. Hosting and posting remain pending. Boot the rebuilt CUE. Existing CHD untouched.
+- Verified `release/TokyoMewMew_EN_v1.7.zip` contains only the patch and README. Updated RHDN submission, v1.7 update copy and six versioned screenshots locally. Hosting and posting remain pending.
+- Rebuilt the local English Patched CHD from the v1.7 CUE with chdman 0.252. Both SHA-1 checks passed and both extracted tracks matched the BIN files byte for byte. CHD file SHA-256 fc24cd2fce9f6775c64da2ccc57fdd3f7d95c5871c96e6b5a40245d6e304255c. Kept the original filename and backed up the previous CHD at `work/v17/chd/prior.chd`.
 
 ## 2026-12-13 · v1.6 ready locally
 
