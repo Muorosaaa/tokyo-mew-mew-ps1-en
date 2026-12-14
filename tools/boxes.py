@@ -10,6 +10,7 @@
    ran on into the next string (screen-wide box). Replaced by a call to the game's own width routine 0x8005a76c
    (8 px per half-width char, 12 per full-width) plus room for the rest of the message.
 3. The field item menu's target list (name_list).
+4. Battle Switch reserve list and Item Trade inventory count.
 """
 import os as _os, re, struct
 R=lambda a:a-0x80010000+0x800
@@ -94,6 +95,19 @@ def name_list(d):
     assert d[p:p+4]==bytes.fromhex('40000324'),d[p:p+4].hex()
     d[p:p+4]=bytes.fromhex('48000324'); return bytes(d)
 
+def reserve_and_trade(d):
+    d=bytearray(d)
+    # Switch: 7 letters at 8 px plus 8 px padding on each side.
+    p=R(0x800b3330)
+    assert d[p:p+4]==bytes.fromhex('40000324')
+    d[p]=72
+    # Trade window 6: put the ownership line to the right of the
+    # translucent order box (x=80..239). A2 positions use 8 px units.
+    p=0xa852
+    assert d[p:p+6]==bytes.fromhex('a20603141211')
+    d[p+3]=30
+    return bytes(d)
+
 def apply(orig,d,log=None):
-    d=name_list(learn_boxes(d))
+    d=reserve_and_trade(name_list(learn_boxes(d)))
     return battle_popups(orig,d,log=log)

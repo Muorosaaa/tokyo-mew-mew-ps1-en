@@ -1,5 +1,11 @@
 # Status
 
+## 2026-12-13 · Three UI fixes in the local build
+
+- Moved Friendship down 5 px to clear the Spirit hearts, moved the Item Trade owned count to the right of the order box, and widened the Switch reserve list from 64 to 72 px.
+- DuckStation checks in a separate test folder under work/three/shots/. Fresh boot and card load showed the Cookie order and inventory separately (0078–0080), the count rising to one (0082), and Friendship clear of the hearts (0096). A disposable battle state with the wider list showed Lettuce and Pudding fitting and Pudding switching in (0045–0047).
+- Updated build/ CHD SHA256 `51AC6618FB3C709253EFE00DC18C159775D026389A692A256ED0B3D56F885033`. chdman verify, boot smoke, four PS1 disc checks and tools/check.py passed. Release and RHDN files unchanged. Full playthrough still paused. Use work/play/revised.chd with the original Day 4 state below, since states retain the earlier executable.
+
 ## 2026-12-13 · Revised CHD playthrough paused on Day 4
 
 - Paused at user request, no freeze seen through map 75 on Day 4 (shot 1162, Ichigo at the discolored water after the east exit of Singing Wind Plains). DuckStation closed. Resume on the same work/play/revised.chd with the isolated work/qa/duck17 DuckStation. Restore work/play/day4-map75.sav to savestates/SLPM-87178_1.sav in that portable folder if necessary and load slot 1 (F3). Matching card backup work/play/day4-map75.mcd. State SHA256 637F24CFE1A2FC08E92A6FFFEA9EAF2CC0CCDCE9FE25F89884F9CBD9A72D76A8. Remaining story and ending untested.

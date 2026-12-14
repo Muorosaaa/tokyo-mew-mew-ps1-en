@@ -72,5 +72,7 @@ def apply(g,n):
         buttons(g,n)
         if n==0:
             p=g.px(78)
-            assert not p[0].any()
-            g.put(78,np.roll(p,-1,0))
+            # The source label starts at screen y=59. Leave a clear row
+            # under the Spirit hearts (last pixel at y=61).
+            assert not p[-4:].any()
+            g.put(78,np.roll(p,4,0))
