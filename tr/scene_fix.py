@@ -804,7 +804,7 @@ S.setdefault(22, {}).update({
     55: "As long as someone still\nwants me as a friend…\nI won't give up！",  # row 2156
     56: 'Heh… True.',  # row 2157
     62: '…So warm… I can feel\ntheir hearts…',  # row 2163
-    66: 'Real power is faith in\nfriends… in people.',  # row 2167
+    66: 'Real power is belief in\nfriends… in people.',  # row 2167
     95: "Aren't you jumping to\nconclusions？",  # row 2193
     99: "Uncle… Never mind. I've\nlifted all “Source” limits.\nThe island dies in minutes.",  # row 2196
     104: 'Was it all a lie？ Is that\nall your bonds are worth？',  # row 2201
