@@ -23,6 +23,14 @@
 - Day/time cards are script op `1E 05 44 04 NN 20 A0 00 78 00` (NN = card; map 4's sleep event at entry offset 0x1A89 uses 0x14 = "Day 4", which loads ANIME/EFFECT entry 436). The card is chosen by the script, not by the day counter. NN 0x10-0x17 occur in entries 0, 1, 2, 4, 5, 39, 224, 225.
 - User's card (work/card.mcd): slot 01 map 34, progress 16, Day 2 night; slot 02 map 44, Day 2 day. All slots live in card block 2: header words at 0x200 + slot*4, slot data at 0x238 + slot*0x328.
 
+## Field map (2026-12-14, used by tools/debug/dsnav.py)
+- Context M = *(0x800FEAA4). Layer A (events and exits, u16) at M+0x24, layer B (tiles) at M+0x10024, row stride u16 M+0xC, size in 16 px tiles M+0x2113C/3E, pointer to the first visible layer B cell M+0x21134, tile attributes u16 at M+0x20074 indexed by B & 0x7FF.
+- Layer A: bit 15 set = exit, low byte = destination map, bits 8-14 = entrance. Otherwise the low 12 bits are the event id (0x101 up). On disc: D_FIELD section 0x22000 (u16 count, u32 offset). `tools/debug/world.json` = exits of all maps.
+- Collision (0x8006050C) tests four foot points, (±16,0) and (0,±8). attr >> 12 picks one of 16 blocked shapes inside the tile (jump table 0x800114C4, `SHAPES` in dsnav.py). The low byte is only the terrain type.
+- Actors: *(0x800FEAB0), 0x3C bytes each, bit 0 = active, x at +0xC, y at +0xE, record 0 = player. Random encounters: step counter 0x800FF71C, limit 0x800FF71E.
+- Same place, other id by story flags: 16/26, 77/78, 86/87, 94/95, 105/111, 109/135, 110/136.
+- Battle: *(0x800FEACC) valid in a fight, 0 or -1 outside. Units 0x44 bytes, HP +0x24, max +0x26, 0-2 party, 3-5 enemies. Windows: 0x801012C0 + n*948, x/y at +0xB54/+0xB56.
+
 ## Special scripts (2026-11-09, unfinished)
 - Script ops that load another D_SCE entry: `0B lo hi` = jump to entry (handler 0x800771E4; starts at byte 0 of the entry), `44 77 E_lo E_hi I_lo I_hi` = call entry E at sub-scene I with return (handler 0x80091DA4; sub-op table 0x800FAE74, sub byte = instruction byte 1; I indexes the entry's self-relative u16 table, offset = s16(table[I]) + 2 + 2*I), `5F` = load entry 254 (0x800926B8). Op 0x23 (0x8007EDE8) loads the map script.
 - Entries 224/225 start with a 0x202-byte table (257 slots; 224 has ~9 distinct sub-scenes, 225 has 2): sub-scene libraries for 44 77. 241-248 have no header (start with code); 254 has a 10-byte header.

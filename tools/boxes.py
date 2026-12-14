@@ -11,6 +11,7 @@
    (8 px per half-width char, 12 per full-width) plus room for the rest of the message.
 3. The field item menu's target list (name_list).
 4. Battle Switch reserve list and Item Trade inventory count.
+5. The "{animal} logged!" box after a fight (animal_box).
 """
 import os as _os, re, struct
 R=lambda a:a-0x80010000+0x800
@@ -69,10 +70,10 @@ def _enc_i(op,rs,rt,imm): return struct.pack('<I',(op<<26)|(rs<<21)|(rt<<16)|(im
 def _jal(t): return struct.pack('<I',(3<<26)|((t>>2)&0x3ffffff))
 def _j(t): return struct.pack('<I',(2<<26)|((t>>2)&0x3ffffff))
 NOP=b'\0\0\0\0'
-A0_,V0,T0,S0,S2=4,2,8,16,18
-def _patch(d,start,end,cont,idxreg,table,extra):
-    """replace [start,end) with: a0=idxreg|table<<8; v0=msgwidth(a0); t0=v0+extra; goto cont"""
-    code=(_enc_i(0x0d,idxreg,A0_,table<<8)+_jal(MSGW)+NOP+_enc_i(0x09,V0,V0,extra)+_enc_i(0x0c,V0,T0,0xffff)
+A0_,V0,T0,S0,S1,S2=4,2,8,16,17,18
+def _patch(d,start,end,cont,idxreg,table,extra,out=T0):
+    """replace [start,end) with: a0=idxreg|table<<8; v0=msgwidth(a0); out=v0+extra; goto cont"""
+    code=(_enc_i(0x0d,idxreg,A0_,table<<8)+_jal(MSGW)+NOP+_enc_i(0x09,V0,V0,extra)+_enc_i(0x0c,V0,out,0xffff)
           +_j(cont)+NOP)
     n=(end-start)
     assert len(code)<=n
@@ -108,6 +109,15 @@ def reserve_and_trade(d):
     d[p+3]=30
     return bytes(d)
 
+def animal_box(d):
+    """5. "{animal}\\nlogged!" after a fight (menu text 0x11a): same two-bytes-at-a-time count as in 2. The code after it
+    keeps the original minimum (120 px of text) and adds 16 px for the frame."""
+    d=bytearray(d)
+    for a,want in ((0x8008a958,'0280043c'),(0x8008a9f0,'7800222e')):
+        assert d[R(a):R(a)+4].hex()==want,(hex(a),d[R(a):R(a)+4].hex())
+    _patch(d,0x8008a958,0x8008a9f0,0x8008a9f0,S2,9,8,out=S1)
+    return bytes(d)
+
 def apply(orig,d,log=None):
-    d=reserve_and_trade(name_list(learn_boxes(d)))
+    d=animal_box(reserve_and_trade(name_list(learn_boxes(d))))
     return battle_popups(orig,d,log=log)

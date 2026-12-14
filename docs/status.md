@@ -1,5 +1,16 @@
 # Status
 
+## 2026-12-14 · Playthrough finished, hang at the end of Day 4 fixed
+
+- **v1.6, v1.7 and v1.7.1 hang at the end of Day 4 and cannot be finished. Do not upload them.** On the cottage terrace (map 6) the game stops after Mint's "Is that meant for animals that live in Antarctica？" and no button helps. v1.5 and earlier are clean (dialogue rebuilt from their commits and scanned).
+- Cause: tools/patcher.py gave a long line room from its neighbour's box, then repacked the same neighbour again from stale positions and erased the command that opens Kisshu's next box. It came in with the v1.6 wording. Fixed in `borrow_run`. `rebuild` now ends with `verify`, which stops the build if any original command after a line is lost. A scan found no other case in the 256 entries. The fix changes only 56 bytes of entry 6, no wording.
+- Second fix: the "{animal} logged！" box after a fight was too small or missing for names with an odd number of letters (Emperor Penguin, Yelloweye Penguin). tools/boxes.py `animal_box`. Seen on the new disc.
+- Playthrough in DuckStation, Day 4 to the ending, credits, clear save and Explore Mode unlock. Party HP held full, enemies cut to 1 HP, random fights off (RAM only), so ordinary balance was not tested. Dialogue was sampled, not read line by line. Day 4 was played on the previous build. The hang fix was checked by putting the same 56 bytes into that running game. From the Day 4 end save on, the fixed disc was used from a cold boot. The last disc adds only the animal box fix; on it the penguin fight was replayed.
+- build/: D_SCE SHA-1 8e34bdf8c96ac4d89c40208e243609dd25bee48c, EXE 2ff6a5cbca3fec26321a9727030f57e7d578e4e2, Track 1 f6abf112ec1366291b04e9862676885775abd52d, CHD SHA-256 a0239b256c0b8cd549a9331bc415e81897ad3b601b7cb23326b7a64606b5c090. chdman verify OK, extracted tracks match, tools/check.py OK, hwcheck 4 of 4. Previous files in work/end/prev. Cards: work/play/clear.mcd (slots 07 Day 4 end, 08 Iceberg 1F, 09 before the last cave, 10 cleared).
+- New tools: tools/debug/dsplay.py (drives DuckStation in the background) and tools/debug/dsnav.py (walks by the game's map data).
+- Open, needs the user: (a) the Explore Mode load prompt shows "Choose data to explore w", the window holds 24 letters. Drafts: "Choose data to explore." (23) or "Choose a save to use." (21). (b) After the credits a Takara toy advert (Mint Tone Arrow seen, others not checked) is still Japanese.
+- Next: the wording for (a), then release v1.7.2 with the hang fix, the animal box and the three UI fixes made after v1.7.1. release/ is unchanged so far. Commits are not pushed (the user pushes).
+
 ## 2026-12-14 · Claude's check of the Codex pass (read-only, no text changed)
 
 - Done: compared v1.6 dialogue with the earlier Fable picks and rulings. 384 scene overrides, 99 of them replacing earlier picks, all from the user's ballot. No box has more than one "na no da". An in-memory build matches build/ (D_SCE 8e3d321a, EXE 5b200282), no skipped lines. tools/check.py and the emulator were not rerun.
@@ -7,7 +18,7 @@
 - build/ BIN/CUE and CHD rebuilt with it. CHD SHA-256 5ec239f23d56bc7861a117edfa8e13948d554aabaaf303b71259e031a90616bc, chdman 0.252 (F:/Launchbox/Rom Patching Tools/chdman/chdman.exe) verify OK, extracted tracks match. Previous CHD: work/three/final.chd. work/play/revised.chd still has the older text. Release files unchanged.
 - Optional: topic menu option あのペンダントってミュウアクア…… is "Is it Mew Aqua？" in all 20 copies (entries 2, 241, 242, 244). Consistent, but "it" has no referent. No draft shown yet.
 - Next: resume the playthrough below on Day 4 (work/play/day4-map75.sav, card work/play/day4-map75.mcd). States retain the earlier executable, so the three later UI fixes need a fresh boot and card load. Then release the UI fixes made after v1.7.1, which are only in build/.
-- Open: release/ still holds the v1.7 zip and patch, which hang entering Forest of Truth. Do not upload them, use v1.7.1 or later. Commits are not pushed (the user pushes).
+- Open: release/ still holds the v1.7 zip and patch, which hang entering Forest of Truth. Do not upload them (v1.7.1 hangs at the end of Day 4, see above). Commits are not pushed (the user pushes).
 
 ## 2026-12-13 · Three UI fixes in the local build
 

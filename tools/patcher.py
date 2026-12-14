@@ -60,36 +60,35 @@ def _lands_in(e,lo,hi,skip,msgs,texts):
             t=2*kk+struct.unpack_from('<H',e,2*kk)[0]
             if lo<t<=hi and not intext(t): return True
     return False
-def borrow_prev(e,msgs,tr,k,body,free):
-    if k==0 or (k-1) not in tr: return False
-    p=msgs[k-1]; m=msgs[k]
-    pb=p['hdr']+encode(tr[k-1])+b'\xff'
-    if len(pb)>p['end']-p['at'] or e[p['at']]!=0x78: return False     # prev itself moved to a cave
-    gap=bytes(e[p['end']:m['at']])
-    if not BOXGAP.match(gap): return False
-    if len(pb)+len(gap)+len(body)>m['end']-p['at']: return False
-    if _lands_in(e,p['at'],m['end'],(p['at'],m['end']),msgs,[(p['text_at'],p['end']),(m['text_at'],m['end'])]): return False
-    new=pb+gap+body; new+=bytes([NOP])*(m['end']-p['at']-len(new))
-    e[p['at']:m['end']]=new
-    free[:]=[f for f in free if not (p['at']<=f[0]<m['end'])]
-    return True
-def borrow_next(e,msgs,tr,k,body,free):
-    """Mirror of borrow_prev: repack [this box][next-box commands][next box] into their combined span."""
-    if k+1>=len(msgs) or (k+1) not in tr: return False
-    m=msgs[k]; q=msgs[k+1]
-    qb=q['hdr']+encode(tr[k+1])+b'\xff'
-    if len(qb)>q['end']-q['at'] or e[q['at']]!=0x78 or e[m['at']]!=0x78: return False
-    gap=bytes(e[m['end']:q['at']])
-    if not BOXGAP.match(gap): return False
-    if len(body)+len(gap)+len(qb)>q['end']-m['at']: return False
-    if _lands_in(e,m['at'],q['end'],(m['at'],q['end']),msgs,[(m['text_at'],m['end']),(q['text_at'],q['end'])]): return False
-    new=body+gap+qb; new+=bytes([NOP])*(q['end']-m['at']-len(new))
-    e[m['at']:q['end']]=new
-    free[:]=[f for f in free if not (m['at']<=f[0]<q['end'])]
-    return True
+def borrow_run(e,orig,msgs,tr,k,free,runs,caved):
+    """Repack neighbouring boxes around message k into their combined span, commands between them included.
+    Pairs first (previous, then next), then longer runs. Everything is laid out again from the ORIGINAL bytes, so a
+    run may swallow an earlier one, but only whole: repacking half of it erased the box set-up the first repack had
+    moved into the neighbour's slot, and the game hung on the next box (entry 6 lines 197-199, v1.6-v1.7.1).
+    `caved` = messages that were moved out or whose spare space holds a moved line; never touch those."""
+    body=lambda j: msgs[j]['hdr']+encode(tr[j])+b'\xff'
+    for size in (2,3,4):
+        for i in range(k-size+1,k+1):
+            run=range(i,i+size)
+            if i<0 or i+size>len(msgs) or any(j not in tr or j in caved or orig[msgs[j]['at']]!=0x78 for j in run): continue
+            if any(set(r)&set(run) and not set(r)<=set(run) for r in runs): continue
+            inrun=set(x for r in runs if set(r)<=set(run) for x in r)
+            if any(j!=k and j not in inrun and len(body(j))>msgs[j]['end']-msgs[j]['at'] for j in run): continue
+            if any(msgs[j]['end']>msgs[j+1]['at'] for j in run[:-1]): continue     # extra_sce messages are appended
+            gaps=[orig[msgs[j]['end']:msgs[j+1]['at']] for j in run[:-1]]+[b'']
+            if not all(BOXGAP.match(g) for g in gaps): continue
+            lo,hi=msgs[i]['at'],msgs[run[-1]]['end']
+            new=b''.join(body(j)+g for j,g in zip(run,gaps))
+            if len(new)>hi-lo: continue
+            if _lands_in(orig,lo,hi,(lo,hi),msgs,[(msgs[j]['text_at'],msgs[j]['end']) for j in run]): continue
+            e[lo:hi]=new+bytes([NOP])*(hi-lo-len(new))
+            free[:]=[f for f in free if not (lo<=f[0]<hi)]
+            runs[:]=[r for r in runs if not set(r)<=set(run)]+[run]
+            return True
+    return False
 def rebuild(e,msgs,tr):
     e=bytearray(e)
-    over=[]; free=[]
+    orig=bytes(e); over=[]; free=[]; runs=[]; caved=set()
     for k,m in enumerate(msgs):
         if k not in tr:
             continue
@@ -107,9 +106,10 @@ def rebuild(e,msgs,tr):
         for f in sorted(free,key=lambda f:f[1]-f[0]):
             if f[1]-f[0]>=need+3: cave=f; break
         if cave is None:
-            if borrow_prev(e,msgs,tr,k,body,free) or borrow_next(e,msgs,tr,k,body,free): continue
+            if borrow_run(e,orig,msgs,tr,k,free,runs,caved): continue
             raise RuntimeError('no space for msg %d (%d bytes)'%(k,need))
         a,b=cave
+        caved.update(j for j,mm in enumerate(msgs) if mm['at']<=a<mm['end'] or j==k)
         e[a:a+3]=jmp(a,b)                 # guard: skip over cave
         c=a+3
         e[c:c+len(body)]=body
@@ -118,4 +118,31 @@ def rebuild(e,msgs,tr):
         # keep the guard valid: the remaining region now starts after our code; next cave adds its own guard
         slot=m['end']-m['at']
         e[m['at']:m['end']]=jmp(m['at'],c)+bytes([NOP])*(slot-3)
+    verify(orig,bytes(e),msgs,tr)
     return bytes(e),len(over)
+def verify(orig,new,msgs,tr):
+    """Walk every translated message in the built entry the way the game does: our no-ops and jumps are skipped, then
+    the header + text must be there, and the commands between two messages must come next, byte for byte."""
+    def skip(p,stop):
+        for _ in range(64):
+            if p==stop: return p
+            if new[p]==NOP: p+=1
+            elif new[p]==0x01: p=p+1+struct.unpack_from('<h',new,p+1)[0]
+            else: return p
+        raise RuntimeError('endless jumps at %x'%p)
+    moved=None                                     # where message k starts if its predecessor was repacked
+    order=sorted(range(len(msgs)),key=lambda k:msgs[k]['at'])
+    for i,k in enumerate(order):
+        m=msgs[k]
+        want=m['hdr']+encode(tr[k])+b'\xff' if k in tr else orig[m['at']:m['end']]
+        p=skip(m['at'] if moved is None else moved,-1) if k in tr else m['at']
+        if new[p:p+len(want)]!=want: raise RuntimeError('msg %d: text missing at %x'%(k,p))
+        end=msgs[order[i+1]]['at'] if i+1<len(order) else len(orig)
+        gap=orig[m['end']:end]; moved=None
+        if k not in tr:
+            if new[m['end']:end]!=gap: raise RuntimeError('code after msg %d changed'%k)
+            continue
+        p=skip(p+len(want),m['end'])
+        if p==m['end'] and new[p:end]==gap: continue          # normal: back at the untouched code
+        if new[p:p+len(gap)]!=gap: raise RuntimeError('code after msg %d lost (%x)'%(k,p))
+        moved=p+len(gap)                                      # repacked: code and next message slid left
