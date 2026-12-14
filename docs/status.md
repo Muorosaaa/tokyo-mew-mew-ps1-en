@@ -1,5 +1,13 @@
 # Status
 
+## 2026-12-14 · Claude's check of the Codex pass (read-only, no text changed)
+
+- Done: compared v1.6 dialogue with the earlier Fable picks and rulings. 384 scene overrides, 99 of them replacing earlier picks, all from the user's ballot. No box has more than one "na no da". An in-memory build matches build/ (D_SCE 8e3d321a, EXE 5b200282), no skipped lines. tools/check.py and the emulator were not rerun.
+- Waiting on the user: row 2167 (entry 22 line 66, Mew Ichigo, 仲間を……人を信じる力よ) says "faith", while lines 61, 64, 94, 107 and 126 of the same scene say "believing" / "power of belief". Draft, fits the box and the script space: "Real power is belief in / friends… in people." Apply in tr/scene_fix.py only if the user picks it, then rebuild.
+- Optional: topic menu option あのペンダントってミュウアクア…… is "Is it Mew Aqua？" in all 20 copies (entries 2, 241, 242, 244). Consistent, but "it" has no referent. No draft shown yet.
+- Next: resume the playthrough below on Day 4 (work/play/day4-map75.sav, card work/play/day4-map75.mcd). States retain the earlier executable, so the three later UI fixes need a fresh boot and card load. Then release the UI fixes made after v1.7.1, which are only in build/.
+- Open: release/ still holds the v1.7 zip and patch, which hang entering Forest of Truth. Do not upload them, use v1.7.1 or later. Commits are not pushed (the user pushes).
+
 ## 2026-12-13 · Three UI fixes in the local build
 
 - Moved Friendship down 5 px to clear the Spirit hearts, moved the Item Trade owned count to the right of the order box, and widened the Switch reserve list from 64 to 72 px.
