@@ -1,5 +1,8 @@
 # Decisions
 
+- **Explore Mode load prompt (user, 2026-12-14):** "Choose data to explore." The window holds one line of 24 letters.
+- **Toy advert after the credits (user, 2026-12-14):** the Takara advert stays Japanese and the README says so.
+
 - **信じる in the Gateau finale = "faith" (user, 2026-12-14):** all six catchphrase lines in script 22 ("power of faith", "faith in friends… in people"), because "belief in friends" can mean thinking they exist. Ordinary uses elsewhere keep believe / trust.
 
 - **Post-v1.7.1 graphics (2026-12-13)** All five cards approved. T1 and T2 selected A with comments asking for darker lettering edges and better title spacing, especially Sound Mode. Keep the offset shadow, darken the left edge and space Sound Mode and Explore Mode by hand. Lower both button sets one pixel. T3 and T4 lower names two pixels and center the party names over the bars. T5 raises Friendship one pixel. Keep this as a test build pending gameplay review.

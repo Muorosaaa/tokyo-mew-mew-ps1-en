@@ -31,7 +31,7 @@ TR={
 '　ゲームを続けますか？/（{fc0820}×{fc0020}ボタンを押すとセーブ画面に/　民ります）/{fc0420}_ゲームを続ける_タイトルに民る_{fc0020}':'　Continue the game？\n（Press {fc0820}×{fc0020} to return to\n　the save screen.）\n{fc0420} Continue　　 To title　 {fc0020}',
 '　システムデータを作らずに/　ゲームを始めますか？/{fc0420}_　　はい　　　_　　いいえ　　_{fc0020}':'　Start without creating\n　system data？\n'+YN,
 '{fcffff}の/メモリーカードにセーブしている/『きねんさつえい』が消されます。/システムデータを上書きしても/よろしいですか？/{fc0420}_　　はい　　　_　　いいえ　　_{fc0020}':'{fcffff}:\nSaved 『Souvenir Photos』\nwill be erased. Overwrite\nsystem data？\n'+YN,
-'たんさくを始めるデータを選んでください。':'Choose data to explore with.',
+'たんさくを始めるデータを選んでください。':'Choose data to explore.',
 '{fc0420}　メモリーカードがありません！/{fc0020}{fcffff}に/メモリーカードが差されていません。/{fcffff}を確かめて/ください。':'{fc0420}　No memory card！\n{fc0020}{fcffff}\nhas no memory card.\nPlease check {fcffff}.',
 '{fc0420}　　チェックに失敗しました！/{fc0020}{fcffff}の/メモリーカードのチェックに/失敗しました。/メモリーカードのデータを/しらべることができません。':'{fc0420}　　Check failed！\n{fc0020}{fcffff}:\nCouldn\'t check the\nmemory card data.',
 '{fc0420}　　　通信に失敗しました！/{fc0020}{fcffff}の/メモリーカードとの通信に、/失敗しました。/メモリーカードのデータを/しらべることができません。':'{fc0420}　　Connection failed！\n{fc0020}{fcffff}:\nCouldn\'t read the\nmemory card data.',

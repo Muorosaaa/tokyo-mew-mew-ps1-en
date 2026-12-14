@@ -1,5 +1,15 @@
 # Status
 
+## 2026-12-14 · v1.7.2 ready locally
+
+- Upload this one: release/TokyoMewMew_EN_v1.7.2.zip (patch + README, SHA-256 2a2036adeae248b603c81888ce35bb09246f57c061b1668acfabcafefe23b5b1). Texts in release/rhdn/ (rhdn_submission.txt, rhdn_update_v1.7.2.txt). No upload or push yet. Do not upload v1.6, v1.7 or v1.7.1.
+- Contents since v1.7.1: hang fix, "logged！" box, title and battle graphics, three UI fixes, and the Explore Mode prompt "Choose data to explore." (user pick). The Takara advert after the credits stays Japanese (user).
+- Patch 838,284 bytes, CRC32 9EF3025A, Track 1 DDC80CE1 -> 7E4AF68D (SHA-1 65d61da72af257d9b1084e79c51d6acfb6b11ebd), round trip identical. D_SCE 8e34bdf8 (unchanged), EXE 049d3df600f60338a7d74c0bc14521fda505457e. CHD in build/ SHA-256 cf7de17e6b46bd37263c2426e0862a9f249224aac2ea712a9c86a6eb36d3a72c, chdman verify OK. tools/check.py OK, hwcheck 4 of 4.
+- DuckStation, cold boot: the prompt fits and Explore Mode starts from the cleared save (work/v172/explore.png).
+- DuckStation, terrace scene at the end of Day 4: the old disc stops after Mint's Antarctica line, the v1.7.2 disc plays on to Akasaka's talk about the iceberg. Entry 6 in RAM equals build/. State just before the scene: work/v172/terrace.sav (v1.7.2 disc), work/v172/terrace_old.sav (old disc).
+- A DuckStation state always reloads the disc it was made on. tools/debug/dsstate.py shows or changes that disc. The README tells players to load the memory card, not a save state.
+- Next: the user uploads and pushes. Optional, no draft shown yet: the topic menu option "Is it Mew Aqua？" (see below).
+
 ## 2026-12-14 · Playthrough finished, hang at the end of Day 4 fixed
 
 - **v1.6, v1.7 and v1.7.1 hang at the end of Day 4 and cannot be finished. Do not upload them.** On the cottage terrace (map 6) the game stops after Mint's "Is that meant for animals that live in Antarctica？" and no button helps. v1.5 and earlier are clean (dialogue rebuilt from their commits and scanned).
@@ -8,8 +18,7 @@
 - Playthrough in DuckStation, Day 4 to the ending, credits, clear save and Explore Mode unlock. Party HP held full, enemies cut to 1 HP, random fights off (RAM only), so ordinary balance was not tested. Dialogue was sampled, not read line by line. Day 4 was played on the previous build. The hang fix was checked by putting the same 56 bytes into that running game. From the Day 4 end save on, the fixed disc was used from a cold boot. The last disc adds only the animal box fix; on it the penguin fight was replayed.
 - build/: D_SCE SHA-1 8e34bdf8c96ac4d89c40208e243609dd25bee48c, EXE 2ff6a5cbca3fec26321a9727030f57e7d578e4e2, Track 1 f6abf112ec1366291b04e9862676885775abd52d, CHD SHA-256 a0239b256c0b8cd549a9331bc415e81897ad3b601b7cb23326b7a64606b5c090. chdman verify OK, extracted tracks match, tools/check.py OK, hwcheck 4 of 4. Previous files in work/end/prev. Cards: work/play/clear.mcd (slots 07 Day 4 end, 08 Iceberg 1F, 09 before the last cave, 10 cleared). For the Explore Mode prompt: start work/end/duck with the clear.mcd card copied to memcards/revised_run.mcd, title menu, Explore Mode. Savestate work/end/duck/savestates slot 1 = map 117, just before the penguin fight (earlier card work/end/day5-iceberg.mcd).
 - New tools: tools/debug/dsplay.py (drives DuckStation in the background) and tools/debug/dsnav.py (walks by the game's map data).
-- Open, needs the user: (a) the Explore Mode load prompt shows "Choose data to explore w", the window holds 24 letters. Drafts: "Choose data to explore." (23) or "Choose a save to use." (21). (b) After the credits a Takara toy advert (Mint Tone Arrow seen, others not checked) is still Japanese.
-- Next: the wording for (a), then release v1.7.2 with the hang fix, the animal box and the three UI fixes made after v1.7.1. release/ is unchanged so far. Commits are not pushed (the user pushes).
+- Answered, see v1.7.2 above: (a) the Explore Mode load prompt shows "Choose data to explore w", the window holds 24 letters. Drafts: "Choose data to explore." (23) or "Choose a save to use." (21). (b) After the credits a Takara toy advert (Mint Tone Arrow seen, others not checked) is still Japanese.
 
 ## 2026-12-14 · Claude's check of the Codex pass (read-only, no text changed)
 

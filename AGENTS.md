@@ -11,7 +11,7 @@ Skill changes go to github.com/Muorosaaa/translate-retro-game-extended only: edi
 - Check: `python -X utf8 tools/check.py` (hashes, text build, codec round-trip, width lint; the pre-commit hook runs this)
 - Smoke: `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/TokyoMewMew_en.cue --out work/qa/smoke --smoke --mash-key circle`
 - Warp (debug tool, cold boot, no save): `xvfb-run -a python -X utf8 tools/debug/warp.py SCENE` (`--list`, `--all`); scenes in `tools/debug/scenes.tsv`. Use it to reach any scene instead of asking the user for saves. To check how any dialogue line looks in its real box: `python -X utf8 tools/debug/warp.py --lines ROW,ROW,..` (sheet rows or ENTRY:LINE, about 8 per run; `boxes_NN.png` in the output folder). On Windows no xvfb-run is needed (PCSX-Redux in `tools/pcsx`).
-- Playthrough (Windows, DuckStation in the background): `python -X utf8 tools/debug/dsplay.py start DUCKDIR GAME.chd OUTDIR`, then `tools/debug/dsnav.py DUCKDIR go:MAP | exit:MAP | event:HEX | talk:N | !` (walks by the map data, wins fights, RAM only; `--fair` off). Portable DuckStation and cards: `work/end/duck`, `work/play`.
+- Playthrough (Windows, DuckStation in the background): `python -X utf8 tools/debug/dsplay.py start DUCKDIR GAME.chd OUTDIR`, then `tools/debug/dsnav.py DUCKDIR go:MAP | exit:MAP | event:HEX | talk:N | !` (walks by the map data, wins fights, RAM only; `--fair` off). Portable DuckStation and cards: `work/end/duck`, `work/play`. A savestate brings back the disc it was made on: check or change it with `tools/debug/dsstate.py`.
 - User-side injector: `patch/patch.bat` + `patch/inject.py` (drops built files into their own Track 1 .bin)
 
 ## Paths

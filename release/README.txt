@@ -1,5 +1,5 @@
 Tokyo Mew Mew ~Toujou! Shin Mew Mew~ Minna Issho ni Gohoushi Suru Nyan (PS1)
-English Fan Translation Patch  -  v1.7.1  (2026-12-13)
+English Fan Translation Patch  -  v1.7.2  (2026-12-14)
 ===========================================================================
 
 Japan-only PlayStation RPG by Takara / Winkysoft (2002, SLPM-87178).
@@ -13,6 +13,24 @@ Muorosaaa reviewed and approved the English wording. Claude (Anthropic)
 assisted with the original translation, tools and patch. ChatGPT/Codex
 (OpenAI) assisted with the v1.6 dialogue review and the v1.7 graphics
 and menu update.
+
+
+WHAT'S NEW IN v1.7.2
+--------------------
+- Fixed a freeze at the end of Day 4. In v1.6, v1.7 and v1.7.1 the game
+  stopped during the talk with Kisshu on the cottage terrace, right after
+  Mint's "Is that meant for animals that live in Antarctica?", so the
+  story could not be finished. Please update if you use one of these.
+- Keep your memory card saves. After patching, load your game from the
+  memory card and not from an emulator save state. A save state can bring
+  the old version and its freeze back.
+- The "logged!" box after meeting an animal fits long names such as
+  Emperor Penguin.
+- The Explore Mode load screen no longer cuts off its prompt.
+- "Friendship" no longer touches the hearts in battle, the Switch list has
+  room for Lettuce and Pudding, and Item Trade shows how many you own
+  beside the order box.
+- The title menu and the battle names are lined up better.
 
 
 WHAT'S NEW IN v1.7.1
@@ -99,7 +117,7 @@ WHAT'S NEW IN v1.1
 - Akasaka no longer giggles "Hehe": he laughs "Ha ha" or just smiles.
 - Item names in battle hints now match the item menu.
 
-Already using an older patch? Apply v1.7.1 to a clean copy of the ORIGINAL
+Already using an older patch? Apply v1.7.2 to a clean copy of the ORIGINAL
 Japanese Track 1. You can keep your saves.
 
 
@@ -122,6 +140,7 @@ Left in Japanese on purpose:
 - The logo in the opening animation (the title screen logo is English)
 - The staff credits (most staff names can't be romanized reliably)
 - The memory card save titles (only shown by the PS1/emulator card manager)
+- The Takara toy advert after the credits
 
 
 WHAT YOU NEED
@@ -130,7 +149,7 @@ WHAT YOU NEED
    files (Track 1 and Track 2) plus a .cue file. This patch contains no
    game data, so you have to supply the game yourself.
 
-2. The patch file from this zip: TokyoMewMew_en_v1.7.1.xdelta
+2. The patch file from this zip: TokyoMewMew_en_v1.7.2.xdelta
 
 3. A patching tool. No Python, command line or programming needed.
    Pick ONE of these:
@@ -158,14 +177,14 @@ Option A: Rom Patcher JS (in your browser)
   2. Next to "ROM file", choose your "(Track 1).bin" file. It's a big file
      (about 590 MB), so give it a moment to load. The page shows its
      CRC32; it should say DDC80CE1.
-  3. Next to "Patch file", choose TokyoMewMew_en_v1.7.1.xdelta.
+  3. Next to "Patch file", choose TokyoMewMew_en_v1.7.2.xdelta.
   4. Click "Apply patch". Your browser downloads the patched Track 1.
   5. Rename the downloaded file to:  TokyoMewMew_en (Track 1).bin
 
 Option B: Delta Patcher (Windows)
   1. Open Delta Patcher.
   2. "Original file": choose your "(Track 1).bin" file.
-  3. "XDelta patch": choose TokyoMewMew_en_v1.7.1.xdelta.
+  3. "XDelta patch": choose TokyoMewMew_en_v1.7.2.xdelta.
   4. Click "Apply patch". Delta Patcher writes the patched file in place of
      your Track 1 (that's why you made a copy first).
 
@@ -187,21 +206,21 @@ FILE "Tokyo Mew Mew - Toujou Shin Mew Mew! Minna Issho ni Gohoushi suru nyan (Ja
   8. Load the .cue file in your emulator (DuckStation, for example).
 
 To check the patch worked, the patched Track 1 should be:
-     CRC32 CBA1B99C   MD5 4df99e1b1e777f107b387d0e73109723
-     SHA-1 818ecab9634cefc7b2783fa4818523a2394257de
+     CRC32 7E4AF68D   MD5 11b12d8a8c14c49476a01d6718a2220a
+     SHA-1 65d61da72af257d9b1084e79c51d6acfb6b11ebd
 (Rom Patcher JS shows the CRC32 if you load the patched file as the ROM.)
 
-Tested the forest crossing in DuckStation and PCSX-Redux. All 15 location
-banners were checked in DuckStation at the same crossing. Saves from the
-Japanese version work with the patch.
+Played in DuckStation from Day 1 to the ending and Explore Mode over several
+builds, with boosted stats for the later days. The Day 4 fix was checked on
+this version. Saves from the Japanese version work with the patch.
 
 
 FOR ADVANCED USERS
 ------------------
 With xdelta3 on the command line:
-  xdelta3 -d -s "original (Track 1).bin" TokyoMewMew_en_v1.7.1.xdelta "TokyoMewMew_en (Track 1).bin"
+  xdelta3 -d -s "original (Track 1).bin" TokyoMewMew_en_v1.7.2.xdelta "TokyoMewMew_en (Track 1).bin"
 
 
 PATCH FILE
 ----------
-TokyoMewMew_en_v1.7.1.xdelta   838,194 bytes   CRC32 DFBE337D
+TokyoMewMew_en_v1.7.2.xdelta   838,284 bytes   CRC32 9EF3025A
