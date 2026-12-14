@@ -1,6 +1,10 @@
 # Status
 
-## 2026-12-13 · Revised CHD playthrough in progress
+## 2026-12-13 · Revised CHD playthrough paused on Day 4
+
+- Paused at user request, no freeze seen through map 75 on Day 4 (shot 1162, Ichigo at the discolored water after the east exit of Singing Wind Plains). DuckStation closed. Resume on the same work/play/revised.chd with the isolated work/qa/duck17 DuckStation. Restore work/play/day4-map75.sav to savestates/SLPM-87178_1.sav in that portable folder if necessary and load slot 1 (F3). Matching card backup work/play/day4-map75.mcd. State SHA256 637F24CFE1A2FC08E92A6FFFEA9EAF2CC0CCDCE9FE25F89884F9CBD9A72D76A8. Remaining story and ending untested.
+- Day 2 cleared the penguin encounter, crossed into Forest of Truth normally (0445–0449), defeated Parasite, finished Kisshu's terrace encounter, and saved in slot 04. Game Over and Continue worked. Switch reserve list draws the ends of Pudding and Lettuce over the right border (0604, 0684). Also see Friendship touching hearts with six characters (1035). Leave these and Item Trade for review.
+- Day 3 cleared the spring rescue, Source and Gateau. After shot 0970 in Tranquil Woods raised party HP and stats in the isolated save state, later set level 35 for faster battles. No CHD or story flag changes for this. Keep work/play/before_stats.sav and test card slot 05 for pre-boost play. Slot 06 is end of Day 3 with boosts. Boosted fights can miss enemy actions and trigger skills early. Day 4 cleared the yellow Source on map 86 before reaching map 75.
 
 - Applied all five title and combat cards and reviewed both comments. Rebuild from v1.7.1 with `python -X utf8 tools/build_buttons.py work/play/base/D_SYSTEM.BIN work/play/D_SYSTEM.BIN` or use the normal graphics build. All three changed entries packed within their in-place limits. The revised archive, Track 1 and English CHD are in build/. Previous files in work/play/base/. Release materials unchanged.
 - CHD SHA256 `33B02814B68E89EFD36B23A858A37DFFBED6BA07EF286A15E7DC66C9A4E226C4`. chdman verify passed and both extracted tracks matched. tools/check.py and the four PS1 hwcheck tests passed.
