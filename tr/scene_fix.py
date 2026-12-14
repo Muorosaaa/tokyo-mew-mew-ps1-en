@@ -149,7 +149,7 @@ S = {
     47: 'Ah, his wounds are healing…',  # sheet row 2148
     50: "…It's okay.\nWe'll be okay for sure.\n'Cause I'm not alone.",  # sheet row 2151
     63: "Power… it's welling up…",  # sheet row 2164
-    64: "Their feelings gave you this？\nThe power of belief… Bah！\nI'll destroy it all！",  # sheet row 2165
+    64: "Their feelings gave you this？\nThe power of faith… Bah！\nI'll destroy it all！",  # sheet row 2165
     66: 'True power: the power to\nbelieve in friends…',  # sheet row 2167
     72: 'Why… why change back…',  # sheet row 2172
     73: "Never allowed to lose, only\nbelieving in your strength…\nYou must've been lonely.",  # sheet row 2173
@@ -159,7 +159,7 @@ S = {
     98: 'Uncle Gateau, what did\nyou do, na no da？',  # sheet row 2195
     99: "Uncle… never mind. I've\nunlocked every “Source.” In\nminutes, this island dies.",  # sheet row 2196
     100: 'What⁈ How could you…\nWhat a sore loser you are！',  # sheet row 2197
-    107: 'I see. He wants to see our\n“power of belief.” If ours\nis stronger, we can stop it.',  # sheet row 2204
+    107: 'I see. He wants to see our\n“power of faith.” If ours\nis stronger, we can stop it.',  # sheet row 2204
     108: "If not, we're done. And\nwe in the middle won't\nget off lightly…",  # sheet row 2205
     124: 'Whatever do you mean by this？\nWhy…',  # sheet row 2221
     129: '…Heh… Beautiful…\nPure white… The color of a\nheart that knows no doubt…',  # sheet row 2226
@@ -803,14 +803,17 @@ S.setdefault(22, {}).update({
     46: 'Ngh… Such power… And yet！',  # row 2147
     55: "As long as someone still\nwants me as a friend…\nI won't give up！",  # row 2156
     56: 'Heh… True.',  # row 2157
+    # 信じる in this scene is "faith" throughout (user, 2026-12-14): 61, 64, 66, 94, 107, 126
+    61: "That's what “faith” is.\nWe won't give up. We'll\nbeat you again and again！",  # row 2162
     62: '…So warm… I can feel\ntheir hearts…',  # row 2163
-    66: 'Real power is belief in\nfriends… in people.',  # row 2167
-    95: "Aren't you jumping to\nconclusions？",  # row 2193
+    66: 'Real power is faith in\nfriends… in people.',  # row 2167
+    94: "…Heh… It seems I've lost.\nSo that's the power of faith.\nBut I have no path left.",  # row 2192
+    95:"Aren't you jumping to\nconclusions？",  # row 2193
     99: "Uncle… Never mind. I've\nlifted all “Source” limits.\nThe island dies in minutes.",  # row 2196
     104: 'Was it all a lie？ Is that\nall your bonds are worth？',  # row 2201
     108: "If not, it's over. And we're\nright in the middle of it…",  # row 2205
     119: 'The “Source” is back in\nthe earth… Heh heh. Beyond\nmy expectations…',  # row 2216
-    126: "Perhaps I wanted one last\nglimpse of humanity's\npower to “believe.”",  # row 2223
+    126: "Perhaps I wanted one last\nglimpse of humanity's\npower of “faith.”",  # row 2223
     135: 'He can rest in peace\nnow, right？',  # row 2232
     144: "It's goodbye for now.\nBut…",  # row 2241
 })

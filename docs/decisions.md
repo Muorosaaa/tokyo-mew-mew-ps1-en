@@ -1,5 +1,7 @@
 # Decisions
 
+- **信じる in the Gateau finale = "faith" (user, 2026-12-14):** all six catchphrase lines in script 22 ("power of faith", "faith in friends… in people"), because "belief in friends" can mean thinking they exist. Ordinary uses elsewhere keep believe / trust.
+
 - **Post-v1.7.1 graphics (2026-12-13)** All five cards approved. T1 and T2 selected A with comments asking for darker lettering edges and better title spacing, especially Sound Mode. Keep the offset shadow, darken the left edge and space Sound Mode and Explore Mode by hand. Lower both button sets one pixel. T3 and T4 lower names two pixels and center the party names over the bars. T5 raises Friendship one pixel. Keep this as a test build pending gameplay review.
 
 - **v1.7 graphics and menus (2026-12-13)** All 24 cards approved without comments. Use the three art sets and 21 menu proposals across 24 EXE entries. A follow-up vote supersedes M61 because the command help window displays two lines. The approved lines are “Spend “Spirit” on a powerful move.” and “Some moves require teammates.” Keep the short Ice Lair floor labels.
